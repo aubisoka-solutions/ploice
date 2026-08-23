@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Figtree:wght@400;500;600;700&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #5CE08A; } a:hover { color: #8AEFAE; }
+    .p { font-family: Figtree, "Segoe UI", system-ui, sans-serif; hyphens: auto; -webkit-hyphens: auto; background: #0E1A14; color: #F2F7F3; }
+    .serif { font-family: Newsreader, Georgia, "Times New Roman", serif; }
+    .p button { font-family: inherit; cursor: pointer; border: 0; text-align: left; }
+  </style>
+</helmet>
+
+<div class="p" lang="de" style="width: 390px; height: 844px; display: flex; flex-direction: column; overflow: hidden;">
+
+  <div style="display: flex; align-items: center; gap: 12px; padding: 52px 18px 14px;">
+    <button style="width: 36px; height: 36px; border-radius: 11px; background: #16261E; border: 1px solid rgba(255,255,255,.10); display: grid; place-items: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2F7F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <span style="font-size: 15px; font-weight: 600;">Bin ich das?</span>
+  </div>
+
+  <div style="margin: 0 18px 16px; display: flex; gap: 13px; align-items: center; background: rgba(232,130,90,.10); border: 1px solid rgba(232,130,90,.28); border-radius: 18px; padding: 14px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8825A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v5"/><path d="M12 16.2v.1"/></svg>
+    <div style="font-size: 13px; line-height: 1.5; color: #DCE9E0;">
+      Ich bin mir bei dir nur zu <strong style="color: #E8825A;">54 %</strong> sicher. Bevor ich anfange zu reden: welche bin ich?
+    </div>
+  </div>
+
+  <div style="flex-grow: 1; overflow-y: auto; padding: 0 18px; display: flex; flex-direction: column; gap: 11px;">
+    <sc-for list="{{kandidaten}}" as="k" hint-placeholder-count="3">
+      <button style="display: flex; gap: 14px; align-items: center; background: #16261E; border: 1px solid {{k.rand}}; border-radius: 20px; padding: 13px; width: 100%; box-sizing: border-box;">
+        <div style="width: 74px; height: 74px; border-radius: 15px; flex-shrink: 0; background: linear-gradient(150deg, #2B4235, #17281F); display: grid; place-items: center; overflow: hidden;">
+          <svg width="74" height="74" viewBox="0 0 74 74" fill="none" aria-hidden="true">
+            <path d="{{k.stiel}}" stroke="#3E8A5E" stroke-width="3" stroke-linecap="round"/>
+            <g fill="#5FC98C" fill-opacity=".85"><path d="{{k.blatt}}"/></g>
+          </svg>
+        </div>
+        <div style="flex-grow: 1; min-width: 0;">
+          <div class="serif" style="font-size: 19px; font-weight: 600; line-height: 1.15;">{{k.name}}</div>
+          <div class="serif" style="font-size: 12.5px; font-style: italic; color: #A9BDB1; margin-top: 1px;">{{k.bot}}</div>
+          <div style="display: flex; align-items: center; gap: 7px; margin-top: 8px;">
+            <div style="flex-grow: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.10); overflow: hidden;">
+              <div style="height: 4px; width: {{k.breite}}; background: {{k.farbe}}; border-radius: 2px;"></div>
+            </div>
+            <span style="font-size: 11px; color: #A9BDB1; font-variant-numeric: tabular-nums;">{{k.prozent}}</span>
+          </div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9BDB1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="m9.5 5 7 7-7 7"/></svg>
+      </button>
+    </sc-for>
+
+    <button style="display: flex; gap: 12px; align-items: center; background: transparent; border: 1px dashed rgba(255,255,255,.22); border-radius: 20px; padding: 16px 14px; width: 100%; box-sizing: border-box;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A9BDB1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M4 8.5h2.8l1.5-2.2h7.4l1.5 2.2H20a1.5 1.5 0 0 1 1.5 1.5v7.5A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5V10A1.5 1.5 0 0 1 4 8.5Z"/><circle cx="12" cy="13.6" r="3.4"/></svg>
+      <div>
+        <div style="font-size: 14px; font-weight: 500; color: #F2F7F3;">Keine davon — nochmal fotografieren</div>
+        <div style="font-size: 11.5px; color: #A9BDB1; margin-top: 2px;">Ein einzelnes Blatt formatfüllend hilft mir am meisten</div>
+      </div>
+    </button>
+  </div>
+
+  <div style="padding: 16px 18px 32px; font-size: 11.5px; color: #A9BDB1; line-height: 1.5; text-align: center;">
+    Lieber einmal nachfragen als selbstsicher Unsinn erzählen.
+  </div>
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      kandidaten: [
+        { name: 'Efeutute', bot: 'Epipremnum aureum', prozent: '54 %', breite: '54%', farbe: '#E8825A', rand: 'rgba(232,130,90,.40)',
+          stiel: 'M37 62V26', blatt: 'M37 46c-9 0-15-6-15-15 9 0 15 6 15 15Zm0-6c9 0 15-6 15-15-9 0-15 6-15 15Z' },
+        { name: 'Philodendron', bot: 'Philodendron hederaceum', prozent: '31 %', breite: '31%', farbe: '#A9BDB1', rand: 'rgba(255,255,255,.10)',
+          stiel: 'M37 62V22', blatt: 'M37 50c-11 0-18-8-18-18 11 0 18 8 18 18Zm0-8c11 0 18-8 18-18-11 0-18 8-18 18Z' },
+        { name: 'Kletterfeige', bot: 'Ficus pumila', prozent: '9 %', breite: '9%', farbe: '#A9BDB1', rand: 'rgba(255,255,255,.10)',
+          stiel: 'M37 62V30', blatt: 'M37 44c-7 0-12-5-12-12 7 0 12 5 12 12Zm0-5c7 0 12-5 12-12-7 0-12 5-12 12Z' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

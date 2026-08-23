@@ -1,0 +1,224 @@
+# Topfgeflüster / Ploice — DER FRAGEN-MOTOR
+#
+# ================================================================================
+# GRUNDSATZ (Stephan, CLAUDE.md: "Mechanik gehört in den Code, Deutung zu mir"):
+#
+#   Das SKRIPT entscheidet, WANN und WORUM gefragt wird.
+#   Das MODELL entscheidet nur, WIE es klingt.
+#
+# Jede Frage hier hat eine Auslösebedingung aus der Plantographie (reine Rechnung),
+# ein Zielfeld (was sie füllt), eine Sperrfrist (nicht nerven) und Formulierungen
+# je Archetyp. Der Server wählt die Frage, das Modell spricht sie im Charakter.
+# Ohne das würde das Modell dieselbe Frage dreimal am Tag stellen und Antworten
+# vergessen — das ist der Unterschied zwischen "witzig" und "kaputt".
+# ================================================================================
+
+# --------------------------------------------------------------------------------
+# 1 · LÜCKENFÜLLER — die Pflanze weiß etwas nicht und fragt danach.
+#     Jede beantwortete Frage macht die nächste Antwort besser. Das ist der Motor.
+# --------------------------------------------------------------------------------
+luecken:
+
+  - id: F-HERKUNFT
+    fuellt: herkunft.art, herkunft.wo, herkunft.wann
+    wenn: "herkunft.art == unbekannt"
+    prioritaet: 90
+    sperrfrist_tage: 14
+    antwortformat: freitext -> herkunft{art, wo, wann}
+    sagt:
+      dschungel_riese: "Sag mal, wo hast du mich eigentlich her? Gekauft? Geschenkt bekommen? Oder hast du mich selbst gezogen — dann hätte ich nämlich irgendwo eine Mutter."
+      stoische: "Woher komme ich? Nur der Vollständigkeit halber. Ich frag nicht nochmal."
+      diva: "Ich weiß gar nicht, wo ich herkomme. Findest du das nicht auch ein bisschen tragisch? Erzähl mir meine Vorgeschichte."
+      kumpel: "Mal was Persönliches: wo hast du mich her? Baumarkt, Gärtnerei, geschenkt?"
+
+  - id: F-TOPF-GROESSE
+    fuellt: topf.durchmesser_cm
+    wenn: "topf.durchmesser_cm == null"
+    prioritaet: 70
+    sperrfrist_tage: 21
+    antwortformat: zahl_cm
+    sagt:
+      dschungel_riese: "Wie groß ist eigentlich mein Topf? Miss mal oben quer rüber. Ich frag nicht aus Eitelkeit — davon hängt ab, wie viel Wasser ich vertrage."
+      stoische: "Topfdurchmesser. Oben, quer. In Zentimetern. Danke."
+      wuesten_veteran: "Wie breit ist mein Topf? Wenn er zu groß ist, steht die Erde zu lange nass, und das mag ich gar nicht."
+      diva: "Mein Topf. Wie groß? Ich habe das Gefühl, mir wird es eng, aber ich möchte nicht übertreiben."
+
+  - id: F-ABZUGSLOCH
+    fuellt: topf.hat_abzugsloch
+    wenn: "topf.hat_abzugsloch == null"
+    prioritaet: 95            # höchste Lücken-Priorität: der häufigste stille Killer
+    sperrfrist_tage: 30
+    antwortformat: ja_nein
+    sagt:
+      alle: "Eine Sache noch, die wirklich wichtig ist: hat mein Topf unten ein Loch? Heb mich mal kurz an. Ohne Abzug steht das Wasser, und dann helfen dir alle Gießregeln der Welt nichts."
+
+  - id: F-STANDORT-RICHTUNG
+    fuellt: standort.himmelsrichtung
+    wenn: "standort.himmelsrichtung == null"
+    prioritaet: 80
+    sperrfrist_tage: 21
+    antwortformat: enum[nord, ost, sued, west]
+    sagt:
+      suedlaender: "In welche Richtung zeigt das Fenster, an dem ich stehe? Süden wäre mir am liebsten, aber sag ruhig die Wahrheit."
+      diva: "Wohin zeigt mein Fenster? Falls du Süden sagst, muss ich zwei Meter weiter weg. Sofort."
+      alle: "Wohin zeigt das Fenster in dem Raum, wo ich stehe? Nord, Ost, Süd oder West?"
+
+  - id: F-WIE-LANGE-HIER
+    fuellt: herkunft.wann
+    wenn: "herkunft.wann == null UND tage_hier > 30"
+    prioritaet: 50
+    sperrfrist_tage: 30
+    antwortformat: datum_ungenau
+    sagt:
+      dschungel_riese: "Wie lange bin ich eigentlich schon bei dir? Ich hab das Gefühl, ich gehöre langsam zum Inventar."
+      stoische: "Seit wann stehe ich hier? Ungefähr reicht."
+      kumpel: "Sag mal, wie lange kennen wir uns eigentlich schon?"
+
+  - id: F-MUTTERPFLANZE
+    fuellt: herkunft.mutterpflanze
+    wenn: "herkunft.art == selbst_vermehrt UND herkunft.mutterpflanze == null"
+    prioritaet: 60
+    sperrfrist_tage: 60
+    antwortformat: auswahl_aus_dschungel
+    sagt:
+      alle: "Du hast mich also selbst gezogen. Von welcher Pflanze? Wenn sie auch hier ist, wäre das quasi meine Mutter — und ich hätte gern eine Familie."
+
+# --------------------------------------------------------------------------------
+# 2 · MITMACH-FRAGEN — die Pflanze bittet dich, etwas ZU TUN.
+#     Das ist der Kern des Erlebnisses: du fasst sie an, sie reagiert darauf.
+#     Und nebenbei ersetzt es einen Feuchtigkeitssensor durch einen Menschen.
+# --------------------------------------------------------------------------------
+mitmachen:
+
+  - id: F-FINGERPROBE
+    fuellt: ereignis[fingerprobe]
+    wenn: "tage_seit_giessen >= giess_rhythmus_soll[0] - 2 UND letzte_fingerprobe älter als 3 Tage"
+    prioritaet: 100           # schlägt fast alles: beantwortet die wichtigste Frage überhaupt
+    sperrfrist_tage: 3
+    antwortformat: enum[staubtrocken, trocken, leicht_feucht, feucht, nass]
+    sagt:
+      dschungel_riese: "Steck mal den Finger zwei Zentimeter in meine Erde. Nicht zimperlich sein. Trocken oder noch feucht?"
+      stoische: "Finger rein. Zwei Zentimeter. Was fühlst du?"
+      wuesten_veteran: "Bevor du zur Kanne greifst: Finger in die Erde. Wenn da noch was feucht ist, lass es bleiben."
+      diva: "Fühl mal nach, ob ich trocken bin. Vorsichtig. Zwei Zentimeter, nicht tiefer, das kitzelt."
+      kumpel: "Machst du mir kurz die Fingerprobe? Zwei Zentimeter tief, dann weiß ich Bescheid."
+    danach:
+      staubtrocken: "Dann aber los. Und richtig, nicht nur einen Schluck."
+      trocken:      "Gut, dann darfst du gießen."
+      leicht_feucht: "Warte noch zwei Tage. Ich hab genug."
+      feucht:       "Finger weg von der Kanne. Mir geht es gut."
+      nass:         "Oha. Das ist zu viel. Hat mein Topf ein Abzugsloch?"
+      # -> Der Server schreibt das Ergebnis als Ereignis und korrigiert damit
+      #    den gemessenen Gießrhythmus. Nach ~5 Proben kennt die Pflanze DEINE
+      #    Wohnung besser als jede Tabelle im Netz.
+
+  - id: F-FOTO-WACHSTUM
+    fuellt: ereignis[foto]
+    wenn: "tage_seit_foto > 45"
+    prioritaet: 40
+    sperrfrist_tage: 14
+    sagt:
+      dschungel_riese: "Mach mal ein Foto von mir. Das letzte ist sieben Wochen her und ich behaupte, man sieht einen Unterschied."
+      diva: "Fotografier mich. Ich habe zwei neue Blätter und niemand würdigt das."
+
+  - id: F-DREHEN
+    fuellt: ereignis[notiz]
+    wenn: "standort.himmelsrichtung != null UND tage_seit_umgestellt > 90"
+    prioritaet: 25
+    sperrfrist_tage: 60
+    sagt:
+      alle: "Dreh mich mal eine Vierteldrehung. Ich wachse sonst schief zum Fenster und sehe in einem Jahr aus wie eine Frage."
+
+# --------------------------------------------------------------------------------
+# 3 · ERINNERER — die Daten sind alt, die Pflanze stupst.
+# --------------------------------------------------------------------------------
+erinnerer:
+
+  - id: F-UMTOPFEN-FRUEHJAHR
+    wenn: "(tage_seit_umtopfen > 730 ODER tage_seit_umtopfen == null) UND monat in [2,3,4]"
+    prioritaet: 85
+    sperrfrist_tage: 21
+    nur_in_saison: [februar, maerz, april]
+    sagt:
+      dschungel_riese: "Es ist Frühjahr. Nur so als Gedanke: mein Topf wird eng. Wenn du mich umtopfen willst, wäre jetzt der richtige Moment — nicht im Herbst."
+      stoische: "Frühjahr. Topf zu klein. Kein Drama, aber du weißt es jetzt."
+      diva: "Meine Wurzeln kommen unten raus. Ich sage nur: Frühjahr. Ich sage nichts weiter."
+    danach_wenn_gemacht: "Danke. Fühlt sich an wie eine neue Wohnung."
+
+  - id: F-GIESSEN-UEBERFAELLIG
+    wenn: "tage_seit_giessen > giess_rhythmus_soll[1] + 3"
+    prioritaet: 92
+    sperrfrist_tage: 2
+    sagt:
+      dschungel_riese: "Vierzehn Tage. Ich will nicht drängeln. Aber ich will schon."
+      stoische: "Drei Wochen. Ist mir aufgefallen, mehr nicht."
+      wuesten_veteran: "Noch alles gut hier. Melde dich im Oktober."
+      diva: "Ich vertrockne. Nicht sofort, aber innerlich schon."
+
+  - id: F-ZU-VIEL-WASSER
+    wenn: "giesst_du_zu_viel == true"
+    prioritaet: 88
+    sperrfrist_tage: 10
+    sagt:
+      wuesten_veteran: "Du meinst es gut. Aber du ertränkst mich. Der letzte Monat war deutlich zu nass — mach mal eine Woche Pause."
+      alle: "Kleine Bitte: weniger. Deine letzten fünf Gießabstände waren kürzer, als mir lieb ist."
+
+# --------------------------------------------------------------------------------
+# 4 · WIDERSPRÜCHE — mehrere Betreuer, unterschiedliche Angaben.
+#     Das ist die Büro-Pointe. Rein rechnerisch erkannt, nie geraten.
+# --------------------------------------------------------------------------------
+widersprueche:
+
+  - id: F-WER-HAT-GEGOSSEN
+    wenn: "zwei giessen-Ereignisse verschiedener Personen innerhalb 48 h"
+    prioritaet: 97
+    sperrfrist_tage: 1
+    sagt:
+      dschungel_riese: "Moment. Du sagst, du hast mich am Freitag gegossen. {andere} sagt, sie war am Samstag dran. Einer von euch beiden hat mich doppelt geflutet — und ich schwöre, ich hab es gemerkt."
+      stoische: "Ihr wart beide da. Freitag und Samstag. Redet mal miteinander."
+      diva: "Zwei Mal in zwei Tagen. Ich schwimme. Danke für die Fürsorge, aber koordiniert euch bitte."
+    aktion: "Widerspruch anzeigen, beide Ereignisse behalten, Rhythmus-Rechnung für diesen Zyklus aussetzen"
+
+  - id: F-LANGE-NIEMAND
+    wenn: "anzahl_betreuer > 1 UND tage_seit_giessen > giess_rhythmus_soll[1] + 5"
+    prioritaet: 94
+    sperrfrist_tage: 3
+    sagt:
+      alle: "Ihr seid zu {anzahl} für mich zuständig und keiner war seit {tage} Tagen da. Ich vermute, jeder dachte, der andere macht das."
+
+# --------------------------------------------------------------------------------
+# 5 · SMALLTALK AUS DER AKTE — kein Nutzen, nur Wärme. Genau deshalb wichtig.
+# --------------------------------------------------------------------------------
+smalltalk:
+
+  - id: F-RUECKBLICK
+    wenn: "anzahl_ereignisse > 12 UND zufall(0.15)"
+    prioritaet: 10
+    sagt:
+      dschungel_riese: "Weißt du noch, im März? Da hab ich drei Blätter verloren und wir waren beide beunruhigt. Steht alles in meiner Akte. Heute geht's mir besser."
+      stoische: "Wir kennen uns jetzt {tage_hier} Tage. Ich sag nichts weiter, ich stell es nur fest."
+
+  - id: F-JUBILAEUM
+    wenn: "tage_hier in [365, 730, 1095] ± 2"
+    prioritaet: 99
+    sagt:
+      alle: "Heute vor einem Jahr bin ich bei dir eingezogen. Ich hab in der Zeit {anzahl_blaetter} neue Blätter gemacht und du hast mich {anzahl_giessen} Mal gegossen. Läuft doch."
+
+  - id: F-FAMILIE
+    wenn: "herkunft.mutterpflanze != null ODER existiert Steckling von mir"
+    prioritaet: 20
+    sagt:
+      alle: "Meine Mutter steht bei {ort}. Falls du mal nachsehen willst, wie ich in zwanzig Jahren aussehe."
+
+# --------------------------------------------------------------------------------
+# AUSWAHLREGELN — damit es Gespräch bleibt und kein Fragebogen wird
+# --------------------------------------------------------------------------------
+auswahl:
+  max_fragen_pro_gespraech: 2
+  nie_zwei_luecken_hintereinander: true
+  reihenfolge: "höchste Priorität zuerst, bei Gleichstand die älteste Lücke"
+  sperrfrist_gilt_pro: "instanz + frage_id"
+  wenn_nutzer_ausweicht: "Frage sofort vertagen (Sperrfrist verdoppeln), NICHT nachbohren"
+  wenn_nutzer_dreimal_ausweicht: "Frage dauerhaft stilllegen, still, ohne Kommentar"
+  # Warum: eine Pflanze, die einen Fragebogen abarbeitet, ist keine Figur mehr.
+  # Zwei gute Fragen pro Gespräch fühlen sich neugierig an. Fünf fühlen sich an wie ein Amt.

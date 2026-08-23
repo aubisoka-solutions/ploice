@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Figtree:wght@400;500;600;700&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #5CE08A; } a:hover { color: #8AEFAE; }
+    .p { font-family: Figtree, "Segoe UI", system-ui, sans-serif; hyphens: auto; -webkit-hyphens: auto; background: #0E1A14; color: #F2F7F3; }
+    .serif { font-family: Newsreader, Georgia, "Times New Roman", serif; }
+    .p button { font-family: inherit; cursor: pointer; border: 0; text-align: left; }
+    .p ::-webkit-scrollbar { width: 0; }
+  </style>
+</helmet>
+
+<div class="p" lang="de" style="width: 390px; height: 844px; display: flex; flex-direction: column; overflow: hidden;">
+
+  <div style="padding: 52px 20px 12px;">
+    <div class="serif" style="font-size: 30px; font-weight: 600; letter-spacing: -.02em;">Mein Dschungel</div>
+    <div style="font-size: 13px; color: #A9BDB1; margin-top: 3px;">6 Pflanzen · 2 haben Durst</div>
+  </div>
+
+  <div style="display: flex; gap: 7px; padding: 0 20px 14px; overflow-x: auto;">
+    <sc-for list="{{filter}}" as="f" hint-placeholder-count="4">
+      <button style="flex-shrink: 0; padding: 7px 13px; border-radius: 999px; background: {{f.bg}}; border: 1px solid {{f.rand}}; color: {{f.farbe}}; font-size: 12.5px; font-weight: 500; white-space: nowrap;">{{f.text}}</button>
+    </sc-for>
+  </div>
+
+  <div style="flex-grow: 1; overflow-y: auto; padding: 0 20px;">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+      <sc-for list="{{pflanzen}}" as="p" hint-placeholder-count="6">
+        <button style="background: #16261E; border: 1px solid rgba(255,255,255,.10); border-radius: 20px; padding: 0; overflow: hidden; width: 100%;">
+          <div style="height: 112px; position: relative; background: linear-gradient(152deg, #2B4235, #17281F); display: grid; place-items: center;">
+            <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+              <path d="{{p.stiel}}" stroke="#3E8A5E" stroke-width="3" stroke-linecap="round"/>
+              <g fill="#5FC98C" fill-opacity=".82"><path d="{{p.blatt}}"/></g>
+            </svg>
+            <div style="position: absolute; right: 8px; top: 8px; display: flex; align-items: center; gap: 4px; background: {{p.statusBg}}; border-radius: 999px; padding: 4px 8px;">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="{{p.statusFarbe}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c0 0 6 6.4 6 10.4a6 6 0 0 1-12 0c0-4 6-10.4 6-10.4Z"/></svg>
+              <span style="font-size: 9.5px; font-weight: 700; color: {{p.statusFarbe}};">{{p.status}}</span>
+            </div>
+          </div>
+          <div style="padding: 11px 12px 13px;">
+            <div class="serif" style="font-size: 17px; font-weight: 600; line-height: 1.15;">{{p.spitzname}}</div>
+            <div class="serif" style="font-size: 11.5px; font-style: italic; color: #A9BDB1; margin-top: 1px;">{{p.bot}}</div>
+            <div style="font-size: 11px; color: #A9BDB1; margin-top: 7px;">{{p.raum}}</div>
+          </div>
+        </button>
+      </sc-for>
+    </div>
+    <div style="height: 96px;"></div>
+  </div>
+
+  <div style="position: relative;">
+    <div style="position: absolute; left: 0; right: 0; bottom: 100%; height: 60px; background: linear-gradient(to top, #0E1A14, transparent);"></div>
+    <div style="display: flex; align-items: center; justify-content: space-around; padding: 12px 20px 32px; border-top: 1px solid rgba(255,255,255,.08); background: #0E1A14;">
+      <sc-for list="{{leiste}}" as="l" hint-placeholder-count="3">
+        <button style="display: flex; flex-direction: column; align-items: center; gap: 5px; background: none; padding: 4px 16px;">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="{{l.farbe}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{l.pfad}}"/></svg>
+          <span style="font-size: 10.5px; color: {{l.farbe}}; font-weight: 500;">{{l.text}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const blattA = 'M36 46c-9 0-15-6-15-15 9 0 15 6 15 15Zm0-6c9 0 15-6 15-15-9 0-15 6-15 15Z';
+    const blattB = 'M36 50c-11 0-18-8-18-18 11 0 18 8 18 18Zm0-9c11 0 18-8 18-18-11 0-18 8-18 18Z';
+    const blattC = 'M36 52c-6 0-10-9-10-20s4-20 10-20 10 9 10 20-4 20-10 20Z';
+    return {
+      filter: [
+        { text: 'Alle', bg: '#5CE08A', rand: '#5CE08A', farbe: '#0B160F' },
+        { text: 'Hat Durst', bg: '#16261E', rand: 'rgba(255,255,255,.18)', farbe: '#F2F7F3' },
+        { text: 'Wohnzimmer', bg: '#16261E', rand: 'rgba(255,255,255,.18)', farbe: '#F2F7F3' },
+        { text: 'Schlafzimmer', bg: '#16261E', rand: 'rgba(255,255,255,.18)', farbe: '#F2F7F3' }
+      ],
+      pflanzen: [
+        { spitzname: 'Gustav', bot: 'Ficus elastica', raum: 'Wohnzimmer · Fenster Süd', status: 'DURSTIG', statusFarbe: '#E8825A', statusBg: 'rgba(232,130,90,.22)', stiel: 'M36 62V22', blatt: blattA },
+        { spitzname: 'Die Stoische', bot: 'Dracaena trifasciata', raum: 'Flur · schattig', status: 'OK', statusFarbe: '#5CE08A', statusBg: 'rgba(92,224,138,.20)', stiel: 'M36 60V16', blatt: blattC },
+        { spitzname: 'Prinzessin', bot: 'Nephrolepis exaltata', raum: 'Bad · Fenster Nord', status: 'DURSTIG', statusFarbe: '#E8825A', statusBg: 'rgba(232,130,90,.22)', stiel: 'M36 62V26', blatt: blattB },
+        { spitzname: 'Kletterer', bot: 'Epipremnum aureum', raum: 'Küche · Regal', status: 'OK', statusFarbe: '#5CE08A', statusBg: 'rgba(92,224,138,.20)', stiel: 'M36 62V24', blatt: blattA },
+        { spitzname: 'Stachel', bot: 'Echinocactus grusonii', raum: 'Fensterbank Süd', status: 'OK', statusFarbe: '#5CE08A', statusBg: 'rgba(92,224,138,.20)', stiel: 'M36 58V40', blatt: 'M36 20a14 18 0 1 1 0 36 14 18 0 0 1 0-36Z' },
+        { spitzname: 'Olivia', bot: 'Olea europaea', raum: 'Balkon', status: 'OK', statusFarbe: '#5CE08A', statusBg: 'rgba(92,224,138,.20)', stiel: 'M36 62V20', blatt: blattB }
+      ],
+      leiste: [
+        { text: 'Dschungel', farbe: '#5CE08A', pfad: 'M3 10.5 12 3l9 7.5M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5' },
+        { text: 'Fotografieren', farbe: '#A9BDB1', pfad: 'M4 8.5h2.8l1.5-2.2h7.4l1.5 2.2H20a1.5 1.5 0 0 1 1.5 1.5v7.5A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5V10A1.5 1.5 0 0 1 4 8.5ZM12 17a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Z' },
+        { text: 'Ich', farbe: '#A9BDB1', pfad: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20.2a7.5 7.5 0 0 1 15 0' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

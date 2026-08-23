@@ -1,0 +1,120 @@
+# Topfgeflüster / Ploice — PLANTOGRAPHIE
+# (Stephan 22.08.2026: "plantographie = biografie und plant")
+#
+# ================================================================================
+# DER KERN-UNTERSCHIED — die beiden Wissensschichten nie vermischen:
+#
+#   ARTWISSEN  (species.schema.yaml)  -> was ein Ficus elastica IST.
+#                                        Statisch, kuratiert, für alle Nutzer gleich.
+#                                        Belegt durch Kew/MOBOT/ASPCA.
+#
+#   PLANTOGRAPHIE (diese Datei)       -> was mit DIESEM Exemplar PASSIERT IST.
+#                                        Wächst mit der Zeit, gehört den Betreuern,
+#                                        belegt durch die Ereignisliste selbst.
+#
+# Die Pflanze spricht aus BEIDEN. Das Artwissen macht sie klug,
+# die Plantographie macht sie persönlich — und witzig, weil sie dich ertappen kann.
+# ================================================================================
+
+plant_instance:
+  id:              uuid
+  species_id:      string        # -> wissen/species/<id>.yaml
+  spitzname:       string        # "Gustav"
+  angelegt_am:     datetime
+  angelegt_von:    person_id
+
+  # --- Woher kommst du? (Frage F-HERKUNFT füllt das) ---
+  herkunft:
+    art:           enum[gekauft, geschenkt, selbst_vermehrt, geerbt, gefunden, unbekannt]
+    wo:            string?       # "Dehner Dresden-Kaditz" / "von Mandys Monstera"
+    wann:          date?         # kann ungenau sein: "2024-03" oder nur "2024"
+    genauigkeit:   enum[tag, monat, jahr, ungefaehr]
+    von_wem:       string?       # bei geschenkt/vermehrt
+    mutterpflanze: uuid?         # WICHTIG: Steckling einer anderen Plantographie
+                                 # -> daraus wird ein Stammbaum. "Meine Mutter steht bei Mandy."
+
+  # --- Wie wohnst du? (Fragen F-TOPF, F-STANDORT) ---
+  topf:
+    durchmesser_cm:  int?
+    material:        enum[kunststoff, ton, keramik, uebertopf_ohne_abzug, unbekannt]?
+    hat_abzugsloch:  bool?       # der häufigste stille Killer
+    zuletzt_gewechselt_am: date?
+  standort:
+    raum:            string?     # "Wohnzimmer"
+    himmelsrichtung: enum[nord, ost, sued, west, unbekannt]?
+    entfernung_fenster_m: float?
+    heizung_darunter: bool?
+
+  # --- Wer kümmert sich? (mehrere! das ist die halbe Pointe) ---
+  betreuer:
+    - person_id:   uuid
+      name:        string        # "Mandy"
+      rolle:       enum[besitzer, mitbetreuer, gast]
+      seit:        date
+      # gast  = hat per QR reingeschaut, darf lesen
+      # mitbetreuer = darf Ereignisse eintragen
+      # besitzer = darf teilen, löschen, umbenennen
+
+  teilen:
+    qr_token:      string?       # signiert, widerrufbar
+    modus:         enum[aus, nur_lesen, mitbetreuen]
+    erstellt_am:   datetime?
+
+# ================================================================================
+# EREIGNISSE — append-only. Nie überschreiben, nie stillschweigend korrigieren.
+# Jedes Ereignis weiß, WER es gemeldet hat. Genau daraus entsteht der Widerspruch,
+# den die Pflanze aufdecken kann.
+# ================================================================================
+ereignis:
+  id:            uuid
+  instanz_id:    uuid
+  art:           enum[giessen, duengen, umtopfen, umgestellt, foto,
+                      fingerprobe, problem, blatt_verloren, neues_blatt,
+                      geblueht, zurueckgeschnitten, notiz, urlaub_uebergabe]
+  am:            datetime        # wann es PASSIERT ist (kann nachgetragen werden)
+  gemeldet_am:   datetime        # wann es EINGETRAGEN wurde
+  von:           person_id
+  quelle:        enum[getippt, gesprochen, qr_gast, automatisch]
+  daten:         object          # je nach art, siehe unten
+  widerspruch_zu: uuid?          # gesetzt, wenn ein anderes Ereignis dem hier widerspricht
+
+# Daten je Ereignisart
+ereignis_daten:
+  giessen:       { menge_ml: int?, bemerkung: string? }
+  duengen:       { mittel: string? }
+  umtopfen:      { neuer_durchmesser_cm: int?, substrat: string? }
+  umgestellt:    { von_raum: string?, nach_raum: string, grund: string? }
+  foto:          { foto_id: uuid }
+  fingerprobe:   { tiefe_cm: int, ergebnis: enum[staubtrocken, trocken, leicht_feucht, feucht, nass] }
+  problem:       { symptom: string, foto_id: uuid? }
+  notiz:         { text: string }
+
+# ================================================================================
+# ABGELEITETER ZUSTAND — reine Rechnung, KEIN Modell.
+# (Stephan, CLAUDE.md: "alles mit einer richtigen Antwort braucht kein Modell")
+# Wird bei jedem Gesprächsstart frisch berechnet und dem Prompt als Fakten P1..Pn
+# beigelegt — genau wie das Artwissen als F1..Fn.
+# ================================================================================
+abgeleitet:
+  tage_seit_giessen:        int?
+  giess_rhythmus_ist:       float?   # gemessener Median der letzten 6 Gießabstände
+  giess_rhythmus_soll:      [int, int]  # aus dem Artwissen
+  giesst_du_zu_viel:        bool     # ist < soll_min über mehrere Zyklen
+  tage_seit_umtopfen:       int?
+  umtopfen_faellig:         bool     # > 24 Monate UND Monat in [2,3,4]
+  tage_hier:                int?     # seit herkunft.wann bzw. angelegt_am
+  tage_seit_foto:           int?
+  anzahl_betreuer:          int
+  offene_widersprueche:     [uuid]
+  luecken:                  [string] # welche Felder fehlen -> steuert die Fragen
+  letzte_fingerprobe:       object?
+
+# ================================================================================
+# DATENSCHUTZ
+# ================================================================================
+# - Ein QR-Gast sieht: Spitzname, Art, Steckbrief, Gießstand, Standort-Raum.
+#   NICHT: Nachnamen, Fotos anderer Pflanzen, Gesprächsverläufe, Konto-Daten.
+# - Namen der Betreuer sind Vornamen/Spitznamen, frei wählbar. Nie die E-Mail.
+# - qr_token ist jederzeit widerrufbar; Widerruf wirft alle Gäste sofort raus.
+# - Ereignisse eines Betreuers, der austritt, bleiben (Geschichte der Pflanze),
+#   aber sein Name wird auf "ein früherer Betreuer" reduziert.

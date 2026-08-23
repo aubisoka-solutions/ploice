@@ -1,0 +1,125 @@
+id: ficus-elastica
+botanischer_name: Ficus elastica
+autor: Roxb. ex Hornem.
+familie: Moraceae
+namen_de: [Gummibaum, Indischer Gummibaum, Birkenfeige-Verwandter]
+namen_en: [Rubber Plant, Rubber Fig]
+synonyme: [Ficus decora, Ficus robusta]
+
+herkunft_region:
+  wert: "Südasien und Südostasien"
+  quelle: 0
+  fakt_id: F1
+herkunft_laender:
+  wert: [Nepal, Nordost-Indien, Bhutan, Südchina (West-Yunnan), Myanmar, Malaysia, Sumatra, Java]
+  quelle: 0
+  fakt_id: F2
+lebensraum:
+  wert: "feuchttropischer Wald; keimt oft hoch oben auf anderen Bäumen und lässt Luftwurzeln bis zum Boden herab"
+  quelle: 0
+  fakt_id: F3
+groesse_wild:
+  wert: "bis rund 30 Meter"
+  quelle: 1
+  fakt_id: F4
+groesse_zimmer:
+  wert: "2 bis 3 Meter"
+  quelle: 1
+  fakt_id: F5
+wuchsform: baumartig
+
+licht:
+  stufe: hell_indirekt
+  text:
+    wert: "heller Platz ohne pralle Mittagssonne; im Halbschatten wachsen die Blätter kleiner und der Stamm wird schlaksig"
+    quelle: 1
+    fakt_id: F6
+wasser:
+  stufe: maessig
+  intervall_tage:
+    wert: [7, 10]
+    quelle: 1
+    fakt_id: F7
+  text:
+    wert: "obere Erdschicht zwischen zwei Wassergaben antrocknen lassen; im Winter deutlich weniger. Staunässe lässt die Wurzeln faulen - der häufigste Todesfall bei dieser Art"
+    quelle: 1
+    fakt_id: F8
+luftfeuchte:
+  wert: "normale Zimmerluft genügt; Blätter gelegentlich abstauben, sie atmen darüber"
+  quelle: 1
+  fakt_id: F9
+temperatur:
+  wert: "18 bis 24 Grad; nicht unter 12 Grad und weg von Zugluft"
+  quelle: 1
+  fakt_id: F10
+substrat:
+  wert: "durchlässige Zimmerpflanzenerde mit etwas Sand oder Perlit"
+  quelle: 1
+  fakt_id: F11
+duenger:
+  wert: "April bis September alle vier Wochen Flüssigdünger"
+  quelle: 1
+  fakt_id: F12
+umtopfen:
+  wert: "alle zwei bis drei Jahre im Frühjahr, eine Topfgröße größer"
+  quelle: 1
+  fakt_id: F13
+vermehrung:
+  wert: "Kopfstecklinge oder Abmoosen; die Schnittstelle blutet weißen Milchsaft"
+  quelle: 1
+  fakt_id: F14
+
+typische_probleme:
+  - symptom: "untere Blätter werden gelb und fallen ab"
+    ursache: "zu viel Wasser oder kalte Füße"
+    quelle: 1
+    fakt_id: F15
+  - symptom: "braune, trockene Blattränder"
+    ursache: "zu trockene Luft oder Zugluft"
+    quelle: 1
+    fakt_id: F16
+
+giftig:
+  mensch: reizend
+  katze: giftig
+  hund: giftig
+  hinweis:
+    wert: "der weiße Milchsaft enthält Ficin und Psoralen; reizt Haut, Augen und Schleimhäute, bei Katzen und Hunden zusätzlich Magen und Darm"
+    quelle: 2
+    fakt_id: F17
+
+fun_facts:
+  - wert: "aus dem Milchsaft wurde früher Kautschuk gewonnen - daher der Name Gummibaum"
+    quelle: 1
+    fakt_id: F18
+  - wert: "in Meghalaya im Nordosten Indiens leitet das Volk der Khasi die Luftwurzeln über Flüsse und zieht daraus lebende Brücken, die über Jahrzehnte weiterwachsen"
+    quelle: 3
+    fakt_id: F19
+  - wert: "jedes neue Blatt steckt zuerst in einer rötlichen Hülle, die abfällt, sobald es sich entrollt"
+    quelle: 1
+    fakt_id: F20
+
+persona_archetyp: dschungel_riese
+stimm_profil: dschungel-riese-01
+
+quellen:
+  - titel: "Plants of the World Online - Ficus elastica Roxb. ex Hornem."
+    url: "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60458499-2"
+    lizenz: "Kew, nur als Beleg verlinkt"
+    abgerufen_am: 2026-08-22
+  - titel: "Missouri Botanical Garden Plant Finder - Ficus elastica"
+    url: "http://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b597"
+    lizenz: "MOBOT, nur als Beleg verlinkt"
+    abgerufen_am: 2026-08-22
+  - titel: "ASPCA - Toxic and Non-Toxic Plant List (Cats/Dogs)"
+    url: "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list"
+    lizenz: "ASPCA, nur als Beleg verlinkt"
+    abgerufen_am: 2026-08-22
+  - titel: "Lebende Wurzelbrücken der Khasi, Meghalaya"
+    url: "https://de.wikipedia.org/wiki/Lebende_Br%C3%BCcke"
+    lizenz: "CC BY-SA - nur gelesen, Text selbst formuliert"
+    abgerufen_am: 2026-08-22
+
+status: entwurf
+geprueft_von: null
+geprueft_am: null

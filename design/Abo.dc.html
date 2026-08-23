@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Figtree:wght@400;500;600;700&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #5CE08A; text-decoration: underline; text-underline-offset: 3px; } a:hover { color: #8AEFAE; }
+    .p { font-family: Figtree, "Segoe UI", system-ui, sans-serif; hyphens: auto; -webkit-hyphens: auto; background: #0E1A14; color: #F2F7F3; }
+    .serif { font-family: Newsreader, Georgia, "Times New Roman", serif; }
+    .p button { font-family: inherit; cursor: pointer; border: 0; text-align: left; }
+  </style>
+</helmet>
+
+<div class="p" lang="de" style="width: 390px; height: 844px; display: flex; flex-direction: column; overflow: hidden; position: relative;">
+
+  <svg viewBox="0 0 390 260" style="position: absolute; left: 0; top: 0; width: 390px; opacity: .22;" aria-hidden="true">
+    <g fill="#5CE08A" fill-opacity=".5">
+      <ellipse cx="40" cy="70" rx="52" ry="26" transform="rotate(-28 40 70)"/>
+      <ellipse cx="352" cy="120" rx="56" ry="28" transform="rotate(24 352 120)"/>
+    </g>
+  </svg>
+
+  <div style="display: flex; justify-content: flex-end; padding: 50px 18px 0;">
+    <button style="width: 34px; height: 34px; border-radius: 11px; background: #16261E; border: 1px solid rgba(255,255,255,.10); display: grid; place-items: center;">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#A9BDB1" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg>
+    </button>
+  </div>
+
+  <div style="padding: 14px 24px 0;">
+    <div class="serif" style="font-size: 34px; font-weight: 600; letter-spacing: -.025em; line-height: 1.1;">Ploice<span style="color: #5CE08A;">+</span></div>
+    <div style="font-size: 14.5px; color: #A9BDB1; margin-top: 9px; line-height: 1.55;">Jedes Gespräch kostet uns Rechenzeit und Stimme. Deshalb gibt es ab der vierten Pflanze ein Abo — und keine Werbung.</div>
+  </div>
+
+  <div style="margin: 22px 24px 0; display: flex; flex-direction: column; gap: 11px;">
+    <sc-for list="{{leistungen}}" as="l" hint-placeholder-count="4">
+      <div style="display: flex; align-items: flex-start; gap: 12px;">
+        <div style="width: 24px; height: 24px; border-radius: 8px; background: rgba(92,224,138,.16); display: grid; place-items: center; flex-shrink: 0; margin-top: 1px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5CE08A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4.5 4.5L19 7"/></svg>
+        </div>
+        <div style="min-width: 0;">
+          <div style="font-size: 14.5px; font-weight: 500;">{{l.titel}}</div>
+          <div style="font-size: 12px; color: #A9BDB1; margin-top: 1px; line-height: 1.45;">{{l.unter}}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="flex-grow: 1;"></div>
+
+  <div style="padding: 0 24px; display: flex; flex-direction: column; gap: 10px;">
+    <button style="display: flex; align-items: center; gap: 14px; background: #16261E; border: 2px solid #5CE08A; border-radius: 19px; padding: 15px 16px; width: 100%; box-sizing: border-box; position: relative;">
+      <div style="flex-grow: 1;">
+        <div style="font-size: 15.5px; font-weight: 600;">Jahr</div>
+        <div style="font-size: 12px; color: #A9BDB1; margin-top: 2px;">24,00 € — das sind 2,00 € im Monat</div>
+      </div>
+      <div style="position: absolute; right: 14px; top: -10px; background: #5CE08A; color: #0B160F; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; padding: 3px 9px; border-radius: 999px;">SPART 50 %</div>
+    </button>
+
+    <button style="display: flex; align-items: center; gap: 14px; background: #16261E; border: 1px solid rgba(255,255,255,.16); border-radius: 19px; padding: 15px 16px; width: 100%; box-sizing: border-box;">
+      <div style="flex-grow: 1;">
+        <div style="font-size: 15.5px; font-weight: 600;">Monat</div>
+        <div style="font-size: 12px; color: #A9BDB1; margin-top: 2px;">3,99 € — jederzeit kündbar</div>
+      </div>
+    </button>
+  </div>
+
+  <div style="padding: 16px 24px 0;">
+    <button style="width: 100%; height: 56px; border-radius: 18px; background: #5CE08A; color: #0B160F; font-size: 16px; font-weight: 600; text-align: center; display: grid; place-items: center;">Ploice+ holen</button>
+  </div>
+
+  <div style="text-align: center; padding: 13px 24px 32px; font-size: 11.5px; color: #A9BDB1; line-height: 1.55;">
+    Kein Probeabo, das sich still verlängert. Kündigen geht im Play Store mit zwei Tippern.<br>
+    <a href="#">Kauf wiederherstellen</a> · <a href="#">Bedingungen</a>
+  </div>
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      leistungen: [
+        { titel: 'So viele Pflanzen wie du willst', unter: 'Gratis sind drei — danach hört es nicht auf' },
+        { titel: 'Gespräche ohne Zeitlimit', unter: 'Frag so lange, bis du es wirklich verstanden hast' },
+        { titel: 'Alle Stimmen und Charaktere', unter: 'Auch die seltenen — jede Art klingt anders' },
+        { titel: 'Notfall-Diagnose', unter: 'Gelbe Blätter fotografieren, die Pflanze beschreibt selbst, was ihr fehlt' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

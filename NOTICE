@@ -1,0 +1,35 @@
+Ploice
+Copyright 2026 Aubisoka UG (haftungsbeschränkt) und Co. KG
+
+Dieses Produkt enthält Software, die von der
+Aubisoka UG (haftungsbeschränkt) und Co. KG entwickelt wurde
+(Oschatzer Str. 46, 01127 Dresden, vertreten durch Stephan Förster).
+
+Lizenziert unter der Apache-Lizenz Version 2.0 — siehe LICENSE.
+
+--------------------------------------------------------------------------------
+Hinweis zur Entstehung
+--------------------------------------------------------------------------------
+
+Quelltext, Konzepte und Texte dieses Projekts sind überwiegend im Dialog mit
+Claude (Anthropic) entstanden. Das Projekt ist nicht getestet und nicht für den
+produktiven Einsatz vorgesehen. Es besteht keine Gewährleistung und keine
+Haftung; maßgeblich sind Abschnitt 7 und 8 der Apache-Lizenz 2.0.
+
+--------------------------------------------------------------------------------
+Botanische Angaben
+--------------------------------------------------------------------------------
+
+Die Steckbriefe unter wissen/species/ sind eigene Formulierungen auf Grundlage
+öffentlich zugänglicher Quellen. Die verwendeten Belege sind in jeder Datei
+unter "quellen" mit Titel, URL und Abrufdatum aufgeführt, darunter:
+
+  - Plants of the World Online (POWO), Royal Botanic Gardens, Kew
+  - Missouri Botanical Garden Plant Finder
+  - ASPCA Animal Poison Control, Toxic and Non-Toxic Plant List
+  - Wikidata (CC0) und GBIF
+
+Aus Wikipedia (CC BY-SA) wurde recherchiert, aber kein Text übernommen.
+
+Die genannten Institutionen, Marken und Dienste gehören ihren jeweiligen
+Inhabern und stehen in keiner Verbindung zu diesem Projekt.

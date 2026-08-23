@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Figtree:wght@400;500;600;700&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #5CE08A; } a:hover { color: #8AEFAE; }
+    .p { font-family: Figtree, "Segoe UI", system-ui, sans-serif; hyphens: auto; -webkit-hyphens: auto; background: #0E1A14; color: #F2F7F3; }
+    .serif { font-family: Newsreader, Georgia, "Times New Roman", serif; }
+    .p button { font-family: inherit; cursor: pointer; border: 0; text-align: left; }
+  </style>
+</helmet>
+
+<div class="p" lang="de" style="width: 390px; height: 844px; display: flex; flex-direction: column; overflow: hidden;">
+
+  <div style="display: flex; align-items: center; gap: 12px; padding: 52px 18px 14px;">
+    <button style="width: 36px; height: 36px; border-radius: 11px; background: #16261E; border: 1px solid rgba(255,255,255,.10); display: grid; place-items: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2F7F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <span style="font-size: 15px; font-weight: 600;">Erinnerungen</span>
+  </div>
+
+  <div style="padding: 0 18px;">
+    <div class="serif" style="font-size: 26px; font-weight: 600; letter-spacing: -.015em; line-height: 1.15;">Deine Pflanzen melden sich selbst</div>
+    <div style="font-size: 13.5px; color: #A9BDB1; margin-top: 7px; line-height: 1.55;">Jede in ihrem eigenen Ton. Der Kaktus wird dich seltener nerven als der Farn — das ist Absicht.</div>
+  </div>
+
+  <div style="margin: 20px 18px 0; background: linear-gradient(160deg, #1E332A, #16261E); border: 1px solid rgba(255,255,255,.12); border-radius: 22px; padding: 16px;">
+    <div style="font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #A9BDB1; margin-bottom: 12px;">So sieht das auf dem Sperrbildschirm aus</div>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <sc-for list="{{pushes}}" as="p" hint-placeholder-count="3">
+        <div style="display: flex; gap: 11px; background: rgba(11,22,15,.6); border: 1px solid rgba(255,255,255,.10); border-radius: 15px; padding: 11px 12px;">
+          <div style="width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(150deg, #2B4235, #17281F); display: grid; place-items: center; flex-shrink: 0;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6FD79A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 15c-3.6 0-6-2.4-6-6 3.6 0 6 2.4 6 6Z"/><path d="M12 12.5c3.2 0 5.4-2.2 5.4-5.4-3.2 0-5.4 2.2-5.4 5.4Z"/></svg>
+          </div>
+          <div style="min-width: 0;">
+            <div style="display: flex; align-items: baseline; gap: 7px;">
+              <span style="font-size: 12.5px; font-weight: 600;">{{p.name}}</span>
+              <span style="font-size: 10.5px; color: #A9BDB1;">{{p.zeit}}</span>
+            </div>
+            <div style="font-size: 13px; line-height: 1.45; color: #DCE9E0; margin-top: 2px;">{{p.text}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="margin: 20px 18px 0; display: flex; flex-direction: column; gap: 1px; background: rgba(255,255,255,.10); border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.10);">
+    <sc-for list="{{schalter}}" as="s" hint-placeholder-count="4">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 15px; background: #16261E;">
+        <div style="flex-grow: 1; min-width: 0;">
+          <div style="font-size: 14px; font-weight: 500;">{{s.titel}}</div>
+          <div style="font-size: 11.5px; color: #A9BDB1; margin-top: 2px; line-height: 1.4;">{{s.unter}}</div>
+        </div>
+        <div style="width: 46px; height: 27px; border-radius: 999px; background: {{s.spurFarbe}}; position: relative; flex-shrink: 0;">
+          <div style="position: absolute; top: 3px; left: {{s.knopfLinks}}; width: 21px; height: 21px; border-radius: 50%; background: {{s.knopfFarbe}};"></div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin: 18px 18px 0; display: flex; align-items: center; gap: 12px; background: #16261E; border: 1px solid rgba(255,255,255,.10); border-radius: 18px; padding: 15px;">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#A9BDB1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3 2"/></svg>
+    <span style="font-size: 14px; flex-grow: 1;">Ruhezeit</span>
+    <span style="font-size: 14px; color: #A9BDB1; font-variant-numeric: tabular-nums;">22:00 – 08:00</span>
+  </div>
+
+  <div style="flex-grow: 1;"></div>
+
+  <div style="padding: 0 18px 34px; font-size: 11.5px; color: #A9BDB1; line-height: 1.55;">
+    Die Erinnerungen laufen auf deinem Handy — ohne Google-Dienste und ohne dass wir dafür Daten sehen müssen.
+  </div>
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const an = { spurFarbe: '#5CE08A', knopfFarbe: '#0B160F', knopfLinks: '22px' };
+    const aus = { spurFarbe: 'rgba(255,255,255,.16)', knopfFarbe: '#A9BDB1', knopfLinks: '3px' };
+    return {
+      pushes: [
+        { name: 'Gustav', zeit: 'jetzt', text: 'Sag mal … dreizehn Tage. Ich will nicht drängeln, aber ich will schon.' },
+        { name: 'Prinzessin', zeit: 'gestern', text: 'Meine Spitzen werden braun und ich finde das persönlich sehr dramatisch.' },
+        { name: 'Stachel', zeit: 'vor 3 Tagen', text: 'Nein danke. Lass die Kanne stehen. Wir sehen uns im Oktober.' }
+      ],
+      schalter: [
+        Object.assign({ titel: 'Durst-Meldungen', unter: 'Wenn eine Pflanze zu lange trocken steht' }, an),
+        Object.assign({ titel: 'In ihrer eigenen Stimme', unter: 'Text im Ton der jeweiligen Pflanze statt Standardsatz' }, an),
+        Object.assign({ titel: 'Monatsfoto', unter: 'Einmal im Monat ans Wachstumsfoto erinnern' }, an),
+        Object.assign({ titel: 'Neuigkeiten zur App', unter: 'Neue Arten, neue Funktionen' }, aus)
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

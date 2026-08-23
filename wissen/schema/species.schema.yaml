@@ -1,0 +1,63 @@
+# Topfgeflüster — Schema für einen Pflanzen-Steckbrief
+#
+# GRUNDREGEL: Jedes Faktenfeld, das die Pflanze im Gespräch aussprechen darf,
+# trägt seine Quelle mit. Was hier keine Quelle hat, darf nicht gesagt werden.
+# Der Server erzwingt das (siehe backend/app/guardrails.py) — der Prompt bittet nur darum.
+#
+# Feld-Konvention: jedes belegte Faktum ist ein Objekt {wert, quelle, fakt_id}
+#   fakt_id  -> stabile ID, die im Prompt als F1..Fn erscheint und in facts_used[] zurückkommt
+#   quelle   -> Index in quellen[]
+
+id:               string      # kebab-case, z.B. "ficus-elastica"
+botanischer_name: string      # akzeptierter Name laut POWO/GBIF
+autor:            string      # botanischer Autorname, z.B. "Roxb. ex Hornem."
+familie:          string
+synonyme:         [string]    # veraltete Namen, an denen die Erkennungs-API andocken kann
+namen_de:         [string]    # Umgangssprache, erster Eintrag = Anzeigename
+namen_en:         [string]
+
+# --- Herkunft & Gestalt ---------------------------------------------------
+herkunft_region:  {wert, quelle, fakt_id}   # "Südasien und Südostasien"
+herkunft_laender: {wert: [string], quelle, fakt_id}
+lebensraum:       {wert, quelle, fakt_id}   # "immergrüner Tieflandregenwald, oft als Aufsitzerpflanze"
+groesse_wild:     {wert, quelle, fakt_id}   # "bis 30 m"
+groesse_zimmer:   {wert, quelle, fakt_id}   # "2-3 m"
+wuchsform:        enum[kletternd, rosette, baumartig, haengend, sukkulent, horstig, knollig]
+
+# --- Pflege (das Lernziel der App) ---------------------------------------
+licht:
+  stufe:          enum[schatten, halbschatten, hell_indirekt, hell_sonnig, vollsonne]
+  text:           {wert, quelle, fakt_id}
+wasser:
+  stufe:          enum[sehr_wenig, wenig, maessig, viel, konstant_feucht]
+  intervall_tage: {wert: [min, max], quelle, fakt_id}
+  text:           {wert, quelle, fakt_id}
+luftfeuchte:      {wert, quelle, fakt_id}
+temperatur:       {wert, quelle, fakt_id}
+substrat:         {wert, quelle, fakt_id}
+duenger:          {wert, quelle, fakt_id}
+umtopfen:         {wert, quelle, fakt_id}
+vermehrung:       {wert, quelle, fakt_id}
+typische_probleme: [{symptom, ursache, quelle, fakt_id}]
+
+# --- Sicherheit (Sonderweg, nie freier Text) ------------------------------
+giftig:
+  mensch:         enum[nein, reizend, giftig, unbekannt]
+  katze:          enum[nein, giftig, unbekannt]
+  hund:           enum[nein, giftig, unbekannt]
+  hinweis:        {wert, quelle, fakt_id}
+  # Bei Vergiftungsverdacht antwortet IMMER der feste Sicherheitstext aus
+  # backend/app/safety.py mit Giftnotruf-Nummer. Das Modell formuliert das nicht.
+
+fun_facts:        [{wert, quelle, fakt_id}]   # max. 5, das Salz im Gespräch
+
+# --- Charakter (abgeleitet, nicht erfunden) -------------------------------
+persona_archetyp: enum[stoische, wuesten_veteran, diva, dschungel_riese,
+                       kumpel, kletterin, suedlaender, schoene_gefaehrliche]
+stimm_profil:     string      # verweist auf wissen/stimmen.yaml
+
+# --- Belege & Redaktion ---------------------------------------------------
+quellen: [{titel, url, lizenz, abgerufen_am}]
+status:           enum[entwurf, geprueft, gesperrt]   # nur "geprueft" geht live
+geprueft_von:     string
+geprueft_am:      date

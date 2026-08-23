@@ -1,0 +1,125 @@
+id: dracaena-trifasciata
+botanischer_name: Dracaena trifasciata
+autor: (Prain) Mabb.
+familie: Asparagaceae
+namen_de: [Bogenhanf, Schwiegermutterzunge, Sansevieria]
+namen_en: [Snake Plant, Mother-in-Law's Tongue]
+synonyme: [Sansevieria trifasciata, Sansevieria laurentii]
+
+herkunft_region:
+  wert: "tropisches Westafrika"
+  quelle: 0
+  fakt_id: F1
+herkunft_laender:
+  wert: [Süd-Nigeria, Kamerun, Kongo, westliches Zentralafrika, Tansania]
+  quelle: 0
+  fakt_id: F2
+lebensraum:
+  wert: "trockene, felsige Standorte und lichter Trockenwald mit langen Trockenzeiten"
+  quelle: 0
+  fakt_id: F3
+groesse_wild:
+  wert: "bis etwa 1,2 Meter"
+  quelle: 1
+  fakt_id: F4
+groesse_zimmer:
+  wert: "60 Zentimeter bis 1 Meter"
+  quelle: 1
+  fakt_id: F5
+wuchsform: rosette
+
+licht:
+  stufe: halbschatten
+  text:
+    wert: "nimmt fast jeden Platz - vom halbschattigen Flur bis zum hellen Fenster. Je heller, desto kräftiger die Zeichnung; direkte pralle Sonne bleicht die Blätter aus"
+    quelle: 1
+    fakt_id: F6
+wasser:
+  stufe: sehr_wenig
+  intervall_tage:
+    wert: [14, 28]
+    quelle: 1
+    fakt_id: F7
+  text:
+    wert: "die Erde muss zwischendurch komplett durchtrocknen. Im Winter reicht einmal im Monat. Zu viel Wasser ist praktisch die einzige Art, diese Pflanze umzubringen"
+    quelle: 1
+    fakt_id: F8
+luftfeuchte:
+  wert: "trockene Heizungsluft macht ihr nichts aus"
+  quelle: 1
+  fakt_id: F9
+temperatur:
+  wert: "18 bis 27 Grad; nicht unter 10 Grad"
+  quelle: 1
+  fakt_id: F10
+substrat:
+  wert: "Kakteenerde oder Zimmerpflanzenerde mit reichlich Sand; der Topf braucht ein Abzugsloch"
+  quelle: 1
+  fakt_id: F11
+duenger:
+  wert: "zwei- bis dreimal im Sommer schwach dosierter Kakteendünger, sonst gar nicht"
+  quelle: 1
+  fakt_id: F12
+umtopfen:
+  wert: "erst wenn der Topf zu sprengen droht, etwa alle drei bis fünf Jahre - sie steht gern eng"
+  quelle: 1
+  fakt_id: F13
+vermehrung:
+  wert: "Teilung des Wurzelstocks oder Blattstecklinge; bei panaschierten Sorten geht der gelbe Rand über Blattstecklinge verloren"
+  quelle: 1
+  fakt_id: F14
+
+typische_probleme:
+  - symptom: "Blätter werden am Grund weich, braun und kippen um"
+    ursache: "Wurzelfäule durch zu viel Wasser"
+    quelle: 1
+    fakt_id: F15
+  - symptom: "Blätter falten sich längs und wirken schlaff"
+    ursache: "ausnahmsweise wirklich zu wenig Wasser"
+    quelle: 1
+    fakt_id: F16
+
+giftig:
+  mensch: reizend
+  katze: giftig
+  hund: giftig
+  hinweis:
+    wert: "enthält Saponine; bei Katzen und Hunden Übelkeit, Erbrechen und Durchfall"
+    quelle: 2
+    fakt_id: F17
+
+fun_facts:
+  - wert: "sie betreibt CAM-Photosynthese: die Blattporen öffnen sich nachts statt tagsüber, um bei Hitze kein Wasser zu verlieren. Deshalb gibt sie nachts Sauerstoff ab, anders als die meisten Zimmerpflanzen"
+    quelle: 3
+    fakt_id: F18
+  - wert: "aus den Blattfasern wurden in Westafrika Bogensehnen gedreht - daher der deutsche Name Bogenhanf"
+    quelle: 1
+    fakt_id: F19
+  - wert: "sie hiess bis 2017 Sansevieria; Erbgutvergleiche haben sie zur Gattung Dracaena verschoben, die Gärtnereien schreiben aber bis heute den alten Namen aufs Schild"
+    quelle: 0
+    fakt_id: F20
+
+persona_archetyp: stoische
+stimm_profil: stoische-01
+
+quellen:
+  - titel: "Plants of the World Online - Dracaena trifasciata (Prain) Mabb."
+    url: "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77164235-1"
+    lizenz: "Kew, nur als Beleg verlinkt"
+    abgerufen_am: 2026-08-22
+  - titel: "Missouri Botanical Garden Plant Finder - Dracaena trifasciata"
+    url: "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b617"
+    lizenz: "MOBOT, nur als Beleg verlinkt"
+    abgerufen_am: 2026-08-22
+  - titel: "ASPCA - Toxic and Non-Toxic Plant List (Cats/Dogs)"
+    url: "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list"
+    lizenz: "ASPCA, nur als Beleg verlinkt"
+    abgerufen_am: 2026-08-22
+  - titel: "CAM-Photosynthese bei Sukkulenten"
+    url: "https://de.wikipedia.org/wiki/Crassulacean_Acid_Metabolism"
+    lizenz: "CC BY-SA - nur gelesen, Text selbst formuliert"
+    abgerufen_am: 2026-08-22
+
+status: entwurf
+geprueft_von: null
+geprueft_am: null

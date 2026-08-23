@@ -1,0 +1,59 @@
+{
+  "pages": [
+    { "id": "page-1", "name": "Kernstrecke & Stil" },
+    { "id": "page-2", "name": "Alle Screens" }
+  ],
+  "artboards": [
+    { "file": "Main.dc.html", "x": 0, "y": 0, "w": 390, "h": 844, "page": "page-1", "title": "Kernstrecke — klickbar" },
+    { "file": "Stil.dc.html", "x": 530, "y": 0, "w": 900, "h": 844, "page": "page-1", "title": "Stil-Board" },
+
+    { "file": "Start.dc.html", "x": 0, "y": 0, "w": 390, "h": 844, "page": "page-2", "title": "1 · KI-Hinweis" },
+    { "file": "Anmeldung.dc.html", "x": 500, "y": 0, "w": 390, "h": 844, "page": "page-2", "title": "2 · Anmeldung & Gast" },
+    { "file": "Kandidaten.dc.html", "x": 1000, "y": 0, "w": 390, "h": 844, "page": "page-2", "title": "5 · Bin ich das?" },
+    { "file": "Dschungel.dc.html", "x": 1500, "y": 0, "w": 390, "h": 844, "page": "page-2", "title": "8 · Mein Dschungel" },
+
+    { "file": "Detail.dc.html", "x": 0, "y": 1010, "w": 390, "h": 844, "page": "page-2", "title": "9 · Pflanzen-Detail" },
+    { "file": "Teilen.dc.html", "x": 500, "y": 1010, "w": 390, "h": 844, "page": "page-2", "title": "15 · QR & Mitbetreuer ★ neu" },
+    { "file": "Erinnerungen.dc.html", "x": 1000, "y": 1010, "w": 390, "h": 844, "page": "page-2", "title": "10 · Gieß-Erinnerungen" },
+    { "file": "Profil.dc.html", "x": 1500, "y": 1010, "w": 390, "h": 844, "page": "page-2", "title": "11 · Profil & Daten" },
+
+    { "file": "Recht.dc.html", "x": 0, "y": 2020, "w": 390, "h": 844, "page": "page-2", "title": "12 · Recht & Transparenz" },
+    { "file": "Abo.dc.html", "x": 500, "y": 2020, "w": 390, "h": 844, "page": "page-2", "title": "13 · Abo" },
+    { "file": "Fehler.dc.html", "x": 1000, "y": 2020, "w": 390, "h": 844, "page": "page-2", "title": "14 · Nicht erkannt" }
+  ],
+  "annotations": [
+    {
+      "id": "kernstrecke",
+      "x": 0,
+      "y": -250,
+      "w": 400,
+      "page": "page-1",
+      "text": "HIER KLICKEN — Sprache zuerst\n\nAuslöser drücken → Gustav meldet sich. Er stellt sich NICHT mit einem Datenblatt vor, sondern bittet dich sofort um etwas:\n\n\"Steck mal den Finger zwei Zentimeter in meine Erde.\"\n\nAntwort antippen → er reagiert und merkt es sich. Danach werden die Chips zu echten Fragen aus seiner Akte — probier \"Wann hab ich dich zuletzt gegossen?\"\n\nSteckbrief und Akte liegen rechts unten hinter den Symbolen, nicht mehr vorne."
+    },
+    {
+      "id": "mischung",
+      "x": 530,
+      "y": -250,
+      "w": 440,
+      "page": "page-1",
+      "text": "DIE MISCHUNG (Stephan 22.08.)\n\n\"Fun + fundiertes Wissen + echte Begebenheiten\" — und zwar in EINEM Satz, nicht nacheinander.\n\nFalsch: \"Haha! Übrigens: alle 7–10 Tage gießen.\"\nRichtig: \"Elf Tage. Meine Verwandtschaft in Nepal wartet auch mal wochenlang auf Regen — die stehen aber nicht neben deiner Heizung.\"\n\nWitz, Akte (11 Tage) und Artwissen (Nepal) stecken alle drin. Regel und Prüffragen: wissen/ton.yaml"
+    },
+    {
+      "id": "warum-akte",
+      "x": 1010,
+      "y": -250,
+      "w": 420,
+      "page": "page-1",
+      "text": "WARUM DAS KEINE ANDERE APP KANN\n\nFakten nachschlagen kann jedes Modell. Aber keines weiß, dass Mandy am Samstag gegossen hat, während du behauptest, du wärst Freitag dran gewesen.\n\nGenau daher kommt der Humor: aus der Plantographie — der Biografie DIESER Pflanze. Zwei Wissensschichten, streng getrennt:\nF1..Fn = Artwissen (belegt, für alle gleich)\nP1..Pn = deine Akte (wächst, nur deine)"
+    },
+    {
+      "id": "screens-hinweis",
+      "x": 0,
+      "y": -210,
+      "w": 480,
+      "page": "page-2",
+      "text": "DIE ÜBRIGEN SCREENS\n\nKamera, Erkennung, Sprechen, Steckbrief und Akte stecken klickbar in der Kernstrecke auf Seite 1 — deshalb springen die Nummern hier.\n\nNeu dazugekommen: Screen 15 (QR & Mitbetreuer) — der Topf-Aufkleber, über den Kollegen dieselbe Pflanze sehen und mitgießen können.\n\nAlle Texte sind echt und belegt, keine Blindtexte."
+    }
+  ],
+  "launch": { "view": "canvas", "page": "page-1" }
+}

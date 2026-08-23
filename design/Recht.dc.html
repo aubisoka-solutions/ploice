@@ -1,0 +1,125 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Figtree:wght@400;500;600;700&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #5CE08A; text-decoration: underline; text-underline-offset: 3px; } a:hover { color: #8AEFAE; }
+    .p { font-family: Figtree, "Segoe UI", system-ui, sans-serif; hyphens: auto; -webkit-hyphens: auto; background: #0E1A14; color: #F2F7F3; }
+    .serif { font-family: Newsreader, Georgia, "Times New Roman", serif; }
+    .p button { font-family: inherit; cursor: pointer; border: 0; text-align: left; }
+    .p ::-webkit-scrollbar { width: 0; }
+  </style>
+</helmet>
+
+<div class="p" lang="de" style="width: 390px; height: 844px; display: flex; flex-direction: column; overflow: hidden;">
+
+  <div style="display: flex; align-items: center; gap: 12px; padding: 52px 18px 14px;">
+    <button style="width: 36px; height: 36px; border-radius: 11px; background: #16261E; border: 1px solid rgba(255,255,255,.10); display: grid; place-items: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2F7F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <span style="font-size: 15px; font-weight: 600;">Rechtliches & Transparenz</span>
+  </div>
+
+  <div style="flex-grow: 1; overflow-y: auto; padding: 0 18px;">
+
+    <div style="background: rgba(92,224,138,.08); border: 1px solid rgba(92,224,138,.24); border-radius: 20px; padding: 17px;">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 11px;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5CE08A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3.2M12 17.8V21M4.6 12H7.8M16.2 12h3.2M6.8 6.8l2.3 2.3M14.9 14.9l2.3 2.3M17.2 6.8l-2.3 2.3M9.1 14.9l-2.3 2.3"/></svg>
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: .09em; color: #5CE08A;">KI-TRANSPARENZ</span>
+      </div>
+      <div style="font-size: 13.5px; line-height: 1.6; color: #DCE9E0;">
+        Die Pflanzenstimmen in dieser App sind <strong style="color: #F2F7F3;">künstliche Intelligenz</strong>. Sie sprechen ausschließlich mit von uns geprüften botanischen Angaben über die jeweils erkannte Art — nichts davon stammt aus freiem Erinnern des Modells.
+      </div>
+      <div style="font-size: 12px; line-height: 1.6; color: #A9BDB1; margin-top: 10px;">
+        Transparenzangabe nach Art. 50 der Verordnung (EU) 2024/1689 über künstliche Intelligenz.
+      </div>
+    </div>
+
+    <div style="margin-top: 18px;">
+      <div style="font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #A9BDB1; margin-bottom: 10px; padding-left: 3px;">Anbieter</div>
+      <div style="background: #16261E; border: 1px solid rgba(255,255,255,.10); border-radius: 18px; padding: 16px; font-size: 13.5px; line-height: 1.7;">
+        <strong>Aubisoka UG (haftungsbeschränkt) und Co. KG</strong><br>
+        Oschatzer Str. 46<br>
+        01127 Dresden<br>
+        <span style="color: #A9BDB1;">Vertreten durch Stephan Förster</span>
+      </div>
+    </div>
+
+    <div style="margin-top: 18px;">
+      <div style="font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #A9BDB1; margin-bottom: 10px; padding-left: 3px;">Woher das Wissen kommt</div>
+      <div style="display: flex; flex-direction: column; gap: 1px; background: rgba(255,255,255,.10); border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.10);">
+        <sc-for list="{{quellen}}" as="q" hint-placeholder-count="4">
+          <button style="display: flex; align-items: center; gap: 12px; padding: 13px 15px; background: #16261E; width: 100%; box-sizing: border-box;">
+            <div style="flex-grow: 1; min-width: 0;">
+              <div style="font-size: 13.5px; font-weight: 500;">{{q.titel}}</div>
+              <div style="font-size: 11.5px; color: #A9BDB1; margin-top: 2px; line-height: 1.4;">{{q.unter}}</div>
+            </div>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A9BDB1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M13.5 5.5H18.5V10.5M18.5 5.5 11 13M16.5 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V9A1.5 1.5 0 0 1 6 7.5h4"/></svg>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="margin-top: 18px;">
+      <div style="font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #A9BDB1; margin-bottom: 10px; padding-left: 3px;">Wer deine Daten mitverarbeitet</div>
+      <div style="background: #16261E; border: 1px solid rgba(255,255,255,.10); border-radius: 18px; padding: 16px;">
+        <sc-for list="{{dienste}}" as="d" hint-placeholder-count="4">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0;">
+            <span style="font-size: 13px;">{{d.name}}</span>
+            <span style="font-size: 11.5px; color: #A9BDB1; text-align: right; flex-shrink: 0;">{{d.zweck}}</span>
+          </div>
+        </sc-for>
+        <div style="font-size: 11.5px; color: #A9BDB1; margin-top: 11px; line-height: 1.5; border-top: 1px solid rgba(255,255,255,.10); padding-top: 11px;">
+          Mit allen bestehen Auftrags&shy;verarbeitungs&shy;verträge. Deine Fotos verlassen unseren Server nur ohne Orts&shy;angabe — die entfernen wir beim Hochladen.
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 1px; background: rgba(255,255,255,.10); border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.10);">
+      <sc-for list="{{seiten}}" as="s" hint-placeholder-count="3">
+        <button style="display: flex; align-items: center; gap: 12px; padding: 15px; background: #16261E; width: 100%; box-sizing: border-box;">
+          <span style="flex-grow: 1; font-size: 14px;">{{s.titel}}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A9BDB1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="m9.5 5 7 7-7 7"/></svg>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="height: 40px;"></div>
+  </div>
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      quellen: [
+        { titel: 'Plants of the World Online (Kew)', unter: 'Akzeptierte Namen und natürliche Verbreitung' },
+        { titel: 'Missouri Botanical Garden', unter: 'Wuchs, Standort und Pflege' },
+        { titel: 'ASPCA Animal Poison Control', unter: 'Giftigkeit für Katze und Hund' },
+        { titel: 'Wikidata (CC0) und GBIF', unter: 'Taxonomie, Synonyme, Familienzuordnung' }
+      ],
+      dienste: [
+        { name: 'Hetzner Online, Deutschland', zweck: 'Server & Speicher' },
+        { name: 'Kindwise, Tschechien', zweck: 'Arterkennung' },
+        { name: 'Anthropic, USA', zweck: 'Gesprächstext' },
+        { name: 'Cartesia, USA', zweck: 'Stimme' }
+      ],
+      seiten: [
+        { titel: 'Datenschutzerklärung' },
+        { titel: 'Nutzungsbedingungen' },
+        { titel: 'Lizenzen der verwendeten Software' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

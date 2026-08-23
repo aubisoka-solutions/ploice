@@ -1,0 +1,64 @@
+# ── Geheimnisse — NIEMALS ins Repo ────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.jks
+secrets/
+**/service-account*.json
+app/android/key.properties
+
+# ── Flutter / Dart ────────────────────────────────────────────────────────────
+app/build/
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.packages
+app/.pub-cache/
+app/.pub/
+**/*.iml
+**/generated_plugin_registrant.*
+
+# ── Android ───────────────────────────────────────────────────────────────────
+app/android/.gradle/
+app/android/local.properties
+app/android/app/debug/
+app/android/app/profile/
+app/android/app/release/
+*.apk
+*.aab
+
+# ── iOS / macOS ───────────────────────────────────────────────────────────────
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework
+app/ios/Flutter/Flutter.podspec
+app/ios/Flutter/flutter_export_environment.sh
+app/ios/Flutter/Generated.xcconfig
+**/xcuserdata/
+
+# ── Python / Backend ──────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ── Werkzeuge & Editoren ──────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+
+# ── Betriebssystem ────────────────────────────────────────────────────────────
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ── Sonstiges ─────────────────────────────────────────────────────────────────
+*.log
+tmp/

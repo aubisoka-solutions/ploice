@@ -1,0 +1,442 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Figtree:wght@400;500;600;700&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #5CE08A; text-decoration: none; }
+    a:hover { color: #8AEFAE; }
+
+    .t-dunkel {
+      --grund: #0E1A14;  --flaeche: #16261E;  --flaeche2: #1E332A;
+      --rand: rgba(255,255,255,.10);  --rand-stark: rgba(255,255,255,.20);
+      --text: #F2F7F3;  --gedaempft: #A9BDB1;
+      --akzent: #5CE08A;  --auf-akzent: #0B160F;
+      --terra: #E8825A;  --terra-weich: rgba(232,130,90,.16);
+      --akzent-weich: rgba(92,224,138,.14);
+      --schleier: rgba(8,16,11,.72);
+    }
+    .t-hell {
+      --grund: #F3F7F1;  --flaeche: #FFFFFF;  --flaeche2: #E7EFE5;
+      --rand: rgba(14,26,20,.10);  --rand-stark: rgba(14,26,20,.22);
+      --text: #14241C;  --gedaempft: #5B7166;
+      --akzent: #1F8A4C;  --auf-akzent: #FFFFFF;
+      --terra: #B44E24;  --terra-weich: rgba(180,78,36,.10);
+      --akzent-weich: rgba(31,138,76,.12);
+      --schleier: rgba(255,255,255,.80);
+    }
+
+    .tf {
+      font-family: Figtree, "Segoe UI", system-ui, sans-serif;
+      hyphens: auto; -webkit-hyphens: auto;
+      color: var(--text); background: var(--grund);
+    }
+    .serif { font-family: Newsreader, Georgia, "Times New Roman", serif; }
+
+    .welle span {
+      display: block; width: 3px; border-radius: 2px; background: var(--akzent);
+      animation: puls 1.05s ease-in-out infinite;
+    }
+    @keyframes puls { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+
+    .ring { animation: dreh 1.6s linear infinite; transform-origin: 50% 50%; }
+    @keyframes dreh { to { transform: rotate(360deg); } }
+
+    .auf { animation: aufblenden .45s cubic-bezier(.22,.8,.3,1) both; }
+    @keyframes aufblenden { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+    .atmen { animation: atmen 3.2s ease-in-out infinite; }
+    @keyframes atmen { 0%, 100% { box-shadow: 0 0 0 0 rgba(92,224,138,.30); } 50% { box-shadow: 0 0 0 14px rgba(92,224,138,0); } }
+
+    .tf button { font-family: inherit; cursor: pointer; border: 0; text-align: left; }
+    .tf ::-webkit-scrollbar { width: 0; height: 0; }
+  </style>
+</helmet>
+
+<div class="tf {{thema}}" lang="de" style="width: 390px; height: 844px; overflow: hidden; position: relative;">
+
+  <!-- ══════════ KAMERA ══════════ -->
+  <sc-if value="{{istKamera}}" hint-placeholder-val="{{ true }}">
+  <div style="height: 844px; display: flex; flex-direction: column; background: var(--grund);">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 56px 20px 14px;">
+      <div style="display: flex; align-items: baseline; gap: 7px;">
+        <span class="serif" style="font-size: 21px; font-weight: 600; letter-spacing: -.01em;">Ploice</span>
+        <span style="font-size: 10px; color: var(--gedaempft); letter-spacing: .09em; text-transform: uppercase;">Pflanzen, die reden</span>
+      </div>
+      <button style="width: 38px; height: 38px; border-radius: 12px; background: var(--flaeche); border: 1px solid var(--rand); display: grid; place-items: center;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text);"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/></svg>
+      </button>
+    </div>
+
+    <div style="flex-grow: 1; margin: 0 20px; border-radius: 26px; position: relative; overflow: hidden; background: linear-gradient(168deg, #24382C 0%, #16261E 58%, #101C16 100%); border: 1px solid var(--rand);">
+      <svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55;" aria-hidden="true">
+        <g stroke="#5CE08A" stroke-opacity=".22" fill="none" stroke-width="1.5">
+          <path d="M150 400 C150 300 150 220 150 120"/>
+          <path d="M150 300 C110 292 84 262 80 224 C122 220 150 250 150 300 Z" fill="#5CE08A" fill-opacity=".10"/>
+          <path d="M150 262 C190 254 216 224 220 186 C178 182 150 212 150 262 Z" fill="#5CE08A" fill-opacity=".08"/>
+          <path d="M150 200 C112 192 88 164 84 128 C124 124 150 152 150 200 Z" fill="#5CE08A" fill-opacity=".09"/>
+        </g>
+      </svg>
+      <div style="position: absolute; left: 34px; right: 34px; top: 58px; bottom: 92px;">
+        <div style="position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-left: 2.5px solid var(--akzent); border-top: 2.5px solid var(--akzent); border-radius: 10px 0 0 0;"></div>
+        <div style="position: absolute; right: 0; top: 0; width: 30px; height: 30px; border-right: 2.5px solid var(--akzent); border-top: 2.5px solid var(--akzent); border-radius: 0 10px 0 0;"></div>
+        <div style="position: absolute; left: 0; bottom: 0; width: 30px; height: 30px; border-left: 2.5px solid var(--akzent); border-bottom: 2.5px solid var(--akzent); border-radius: 0 0 0 10px;"></div>
+        <div style="position: absolute; right: 0; bottom: 0; width: 30px; height: 30px; border-right: 2.5px solid var(--akzent); border-bottom: 2.5px solid var(--akzent); border-radius: 0 0 10px 0;"></div>
+      </div>
+      <div style="position: absolute; left: 20px; right: 20px; bottom: 18px; text-align: center; font-size: 12.5px; color: #C8DACE;">Ein ganzes Blatt formatfüllend · helles Licht · ruhiger Hintergrund</div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: center; gap: 34px; padding: 22px 20px 34px;">
+      <button style="width: 46px; height: 46px; border-radius: 14px; background: var(--flaeche); border: 1px solid var(--rand); display: grid; place-items: center;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gedaempft);"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9" r="1.6"/></svg>
+      </button>
+      <button onClick="{{zumAnalysieren}}" class="atmen" style="width: 78px; height: 78px; border-radius: 50%; background: var(--akzent); display: grid; place-items: center;">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: var(--auf-akzent);"><path d="M4 8.5h2.8l1.5-2.2h7.4l1.5 2.2H20a1.5 1.5 0 0 1 1.5 1.5v7.5A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5V10A1.5 1.5 0 0 1 4 8.5Z"/><circle cx="12" cy="13.6" r="3.4"/></svg>
+      </button>
+      <button style="width: 46px; height: 46px; border-radius: 14px; background: var(--flaeche); border: 1px solid var(--rand); display: grid; place-items: center;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gedaempft);"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h2v2H8zM14 8h2v2h-2zM8 14h2v2H8zM14 14h2v2h-2z"/></svg>
+      </button>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ══════════ ANALYSE ══════════ -->
+  <sc-if value="{{istAnalyse}}" hint-placeholder-val="{{ true }}">
+  <div style="height: 844px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; background: var(--grund); padding: 0 46px;">
+    <div style="position: relative; width: 132px; height: 132px; display: grid; place-items: center;">
+      <svg class="ring" width="132" height="132" viewBox="0 0 132 132" fill="none">
+        <circle cx="66" cy="66" r="62" stroke="var(--rand)" stroke-width="2"/>
+        <circle cx="66" cy="66" r="62" stroke="var(--akzent)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="60 330"/>
+      </svg>
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="var(--akzent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="position: absolute;">
+        <path d="M12 21V9"/><path d="M12 15c-3.6 0-6-2.4-6-6 3.6 0 6 2.4 6 6Z"/><path d="M12 12.5c3.2 0 5.4-2.2 5.4-5.4-3.2 0-5.4 2.2-5.4 5.4Z"/>
+      </svg>
+    </div>
+    <div style="text-align: center;">
+      <div class="serif" style="font-size: 25px; font-weight: 500; margin-bottom: 8px;">Moment, ich sortier mich…</div>
+      <div style="font-size: 14px; color: var(--gedaempft); line-height: 1.55;">Blattform und Aderung gegen rund 12.000 Arten.</div>
+    </div>
+    <button onClick="{{zumSprechen}}" style="font-size: 13px; color: var(--gedaempft); background: none; text-decoration: underline; text-underline-offset: 3px;">weiter</button>
+  </div>
+  </sc-if>
+
+  <!-- ══════════ SPRECHEN — der Hauptbildschirm ══════════ -->
+  <sc-if value="{{istSprechen}}" hint-placeholder-val="{{ true }}">
+  <div class="auf" style="height: 844px; position: relative; overflow: hidden; background: #0E1A14;">
+
+    <!-- Foto füllt den ganzen Schirm -->
+    <svg viewBox="0 0 390 560" preserveAspectRatio="xMidYMid slice" style="position: absolute; left: 0; top: 0; width: 390px; height: 560px;" aria-hidden="true">
+      <defs>
+        <linearGradient id="bl2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7BE0A6"/><stop offset="1" stop-color="#2E7A4F"/></linearGradient>
+        <radialGradient id="hg" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#31503E"/><stop offset="1" stop-color="#16261E"/></radialGradient>
+      </defs>
+      <rect width="390" height="560" fill="url(#hg)"/>
+      <rect x="152" y="430" width="86" height="90" rx="8" fill="#B96A45"/>
+      <rect x="142" y="420" width="106" height="22" rx="7" fill="#CE7B52"/>
+      <path d="M195 434V150" stroke="#3E8A5E" stroke-width="7" stroke-linecap="round"/>
+      <g fill="url(#bl2)">
+        <ellipse cx="140" cy="372" rx="52" ry="28" transform="rotate(-24 140 372)"/>
+        <ellipse cx="252" cy="336" rx="52" ry="28" transform="rotate(22 252 336)"/>
+        <ellipse cx="144" cy="298" rx="47" ry="26" transform="rotate(-21 144 298)"/>
+        <ellipse cx="246" cy="258" rx="45" ry="25" transform="rotate(19 246 258)"/>
+        <ellipse cx="150" cy="222" rx="40" ry="22" transform="rotate(-18 150 222)"/>
+        <ellipse cx="195" cy="150" rx="31" ry="42"/>
+      </g>
+      <g stroke="#1F5F3D" stroke-opacity=".42" stroke-width="1.6" fill="none">
+        <path d="M96 388 L184 362"/><path d="M296 322 L206 344"/><path d="M104 310 L186 292"/><path d="M292 246 L204 266"/>
+      </g>
+    </svg>
+    <div style="position: absolute; left: 0; right: 0; top: 300px; height: 260px; background: linear-gradient(to top, #0E1A14 22%, rgba(14,26,20,.6) 62%, transparent);"></div>
+
+    <!-- Kopfzeile -->
+    <div style="position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 52px 18px 0;">
+      <button onClick="{{zurKamera}}" style="width: 36px; height: 36px; border-radius: 12px; background: rgba(8,16,11,.5); border: 1px solid rgba(255,255,255,.14); display: grid; place-items: center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2F7F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+      </button>
+      <div style="display: flex; align-items: center; gap: 5px; background: rgba(8,16,11,.5); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 5px 10px;">
+        <span style="width: 5px; height: 5px; border-radius: 50%; background: #5CE08A;"></span>
+        <span style="font-size: 10px; font-weight: 700; letter-spacing: .07em; color: #5CE08A;">KI-STIMME</span>
+      </div>
+    </div>
+
+    <!-- Gesprächsbereich -->
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 20px 26px;">
+
+      <div class="serif" style="font-size: 30px; font-weight: 600; letter-spacing: -.02em; color: #F2F7F3; line-height: 1.05;">Gustav</div>
+      <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 3px; margin-bottom: 14px;">
+        <span class="serif" style="font-size: 13.5px; font-style: italic; color: #A9BDB1;">Ficus elastica</span>
+        <span style="font-size: 11.5px; color: #A9BDB1;">· seit 128 Tagen bei dir</span>
+      </div>
+
+      <!-- Was gesagt wurde -->
+      <div style="max-height: 208px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
+        <sc-for list="{{verlauf}}" as="z" hint-placeholder-count="3">
+          <div style="align-self: {{z.ausrichtung}}; max-width: 92%; padding: {{z.polster}}; border-radius: {{z.radius}}; background: {{z.hintergrund}}; border: 1px solid {{z.rand}};">
+            <div style="font-size: {{z.groesse}}; line-height: 1.5; color: {{z.farbe}}; font-weight: {{z.gewicht}};">{{z.text}}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- Sprechleiste -->
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
+        <div class="welle" style="display: flex; align-items: center; gap: 3px; height: 26px; flex-grow: 1;">
+          <sc-for list="{{balken}}" as="b" hint-placeholder-count="30">
+            <span style="height: {{b.h}}px; animation-delay: {{b.d}}s;"></span>
+          </sc-for>
+        </div>
+        <button style="display: flex; align-items: center; gap: 5px; background: none; font-size: 11px; color: #A9BDB1;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5.5v13M6 6.5h11l-2.5 3.2L17 13H6"/></svg>
+          melden
+        </button>
+      </div>
+
+      <!-- Antwortmöglichkeiten -->
+      <div style="display: flex; gap: 7px; overflow-x: auto; padding-bottom: 12px;">
+        <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+          <button onClick="{{c.klick}}" style="flex-shrink: 0; padding: 9px 14px; border-radius: 999px; background: {{c.bg}}; border: 1px solid {{c.rand}}; color: {{c.farbe}}; font-size: 12.5px; font-weight: {{c.gewicht}}; white-space: nowrap;">{{c.text}}</button>
+        </sc-for>
+      </div>
+
+      <!-- Mikrofon + Symbolleiste -->
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button style="height: 56px; flex-grow: 1; border-radius: 18px; background: #5CE08A; color: #0B160F; font-size: 15.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 9px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a4 4 0 0 1 4 4v3.5a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4Z"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg>
+          Antworten
+        </button>
+        <sc-for list="{{werkzeuge}}" as="w" hint-placeholder-count="4">
+          <button onClick="{{w.klick}}" style="width: 46px; height: 56px; border-radius: 16px; background: rgba(22,38,30,.85); border: 1px solid rgba(255,255,255,.12); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; flex-shrink: 0; position: relative;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{w.farbe}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{w.pfad}}"/></svg>
+            <span style="font-size: 8px; color: {{w.farbe}};">{{w.text}}</span>
+            <sc-if value="{{w.punkt}}" hint-placeholder-val="{{ true }}">
+              <span style="position: absolute; right: 7px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: #E8825A;"></span>
+            </sc-if>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ══════════ STECKBRIEF (hinter dem Symbol) ══════════ -->
+  <sc-if value="{{istSteckbrief}}" hint-placeholder-val="{{ true }}">
+  <div class="auf" style="height: 844px; display: flex; flex-direction: column; background: var(--grund);">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 52px 18px 14px;">
+      <button onClick="{{zumSprechen}}" style="width: 36px; height: 36px; border-radius: 12px; background: var(--flaeche); border: 1px solid var(--rand); display: grid; place-items: center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text);"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div>
+        <div style="font-size: 15px; font-weight: 600;">Steckbrief</div>
+        <div class="serif" style="font-size: 12px; font-style: italic; color: var(--gedaempft);">Ficus elastica</div>
+      </div>
+    </div>
+
+    <div style="flex-grow: 1; overflow-y: auto; padding: 0 18px;">
+      <div style="display: flex; flex-direction: column; gap: 1px; background: var(--rand); border-radius: 18px; overflow: hidden; border: 1px solid var(--rand);">
+        <sc-for list="{{steckbrief}}" as="s" hint-placeholder-count="6">
+          <div style="display: flex; gap: 12px; padding: 14px 15px; background: var(--flaeche);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{s.farbe}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><path d="{{s.pfad}}"/></svg>
+            <div style="min-width: 0;">
+              <div style="font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--gedaempft);">{{s.titel}}</div>
+              <div style="font-size: 14px; line-height: 1.45; margin-top: 3px;">{{s.wert}}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size: 11.5px; color: var(--gedaempft); margin-top: 12px; line-height: 1.5;">
+        Jede Angabe belegt durch <a href="#">Kew</a>, <a href="#">Missouri Botanical Garden</a> und <a href="#">ASPCA</a>. Was hier nicht steht, sagt Gustav auch nicht.
+      </div>
+      <div style="height: 30px;"></div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ══════════ PLANTOGRAPHIE (hinter dem Symbol) ══════════ -->
+  <sc-if value="{{istAkte}}" hint-placeholder-val="{{ true }}">
+  <div class="auf" style="height: 844px; display: flex; flex-direction: column; background: var(--grund);">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 52px 18px 14px;">
+      <button onClick="{{zumSprechen}}" style="width: 36px; height: 36px; border-radius: 12px; background: var(--flaeche); border: 1px solid var(--rand); display: grid; place-items: center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text);"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div>
+        <div style="font-size: 15px; font-weight: 600;">Gustavs Plantographie</div>
+        <div style="font-size: 12px; color: var(--gedaempft);">128 Tage · 2 Betreuer · 41 Einträge</div>
+      </div>
+    </div>
+
+    <div style="flex-grow: 1; overflow-y: auto; padding: 0 18px;">
+      <div style="position: relative; padding-left: 26px;">
+        <div style="position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--rand);"></div>
+        <sc-for list="{{akte}}" as="e" hint-placeholder-count="7">
+          <div style="position: relative; padding-bottom: 18px;">
+            <div style="position: absolute; left: -25px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--grund); border: 2px solid {{e.farbe}}; display: grid; place-items: center;">
+              <span style="width: 5px; height: 5px; border-radius: 50%; background: {{e.farbe}};"></span>
+            </div>
+            <div style="display: flex; align-items: baseline; gap: 8px;">
+              <span style="font-size: 11px; color: var(--gedaempft); font-variant-numeric: tabular-nums;">{{e.wann}}</span>
+              <span style="font-size: 10.5px; color: {{e.farbe}}; font-weight: 600;">{{e.wer}}</span>
+            </div>
+            <div style="font-size: 14px; line-height: 1.45; margin-top: 2px;">{{e.was}}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="height: 30px;"></div>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{
+  "modus": {"editor": "enum", "options": ["dunkel", "hell"], "default": "dunkel", "section": "Darstellung"},
+  "$preview": {"width": 390, "height": 844}
+}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { schritt: 'kamera', verlauf: null, frage: 'fingerprobe' };
+  }
+
+  begruessung() {
+    return [
+      { text: 'Hallo. Ich bin das, was du Gustav nennst — botanisch Ficus elastica.', wer: 'pflanze' },
+      { text: 'Bevor wir plaudern: steck mal den Finger zwei Zentimeter in meine Erde. Nicht zimperlich sein. Trocken oder noch feucht?', wer: 'frage' }
+    ];
+  }
+
+  antwortFinger(stufe) {
+    const t = {
+      staubtrocken: 'Dann aber los. Und richtig, nicht nur einen Schluck. Ich merke mir das — beim nächsten Mal weiß ich, wie schnell du bei mir austrocknest.',
+      trocken: 'Gut, dann darfst du gießen. Das war übrigens Tag elf — allmählich kenne ich deinen Rhythmus.',
+      feucht: 'Finger weg von der Kanne. Mir geht es gut. Frag mich in drei Tagen nochmal.'
+    };
+    return t[stufe] || t.trocken;
+  }
+
+  frei(id) {
+    const t = {
+      giessen: 'Du sagst, du hättest mich Freitag gegossen. Mandy hat am Samstag auch was eingetragen. Einer von euch hat mich doppelt geflutet — und ich schwöre, ich hab es gemerkt.',
+      umtopfen: 'Umgetopft wurde ich zuletzt vor 26 Monaten. Es ist März. Ich sage das nur, ich dränge nicht. Aber im Herbst bringt es nichts mehr.',
+      herkunft: 'Laut deiner eigenen Angabe hast du mich im April bei Dehner in Kaditz mitgenommen. Für 14,99. Ich versuche, das nicht persönlich zu nehmen.'
+    };
+    return t[id];
+  }
+
+  sagen(frageText, antwortText, neueFrage) {
+    const bisher = this.state.verlauf || this.begruessung();
+    this.setState({
+      verlauf: bisher.concat([
+        { text: frageText, wer: 'nutzer' },
+        { text: antwortText, wer: 'pflanze' }
+      ]),
+      frage: neueFrage || null
+    });
+  }
+
+  renderVals() {
+    const hell = this.props.modus === 'hell';
+    const s = this.state.schritt;
+    const self = this;
+
+    const balken = [];
+    for (let i = 0; i < 30; i++) balken.push({ h: 6 + ((i * 5) % 20), d: (i % 9) * 0.11 });
+
+    const roh = this.state.verlauf || this.begruessung();
+    const verlauf = roh.map(function (z) {
+      if (z.wer === 'nutzer') {
+        return { text: z.text, ausrichtung: 'flex-end', radius: '16px 16px 4px 16px',
+          hintergrund: '#5CE08A', rand: 'transparent', farbe: '#0B160F',
+          groesse: '14px', gewicht: '500', polster: '10px 14px' };
+      }
+      if (z.wer === 'frage') {
+        return { text: z.text, ausrichtung: 'flex-start', radius: '18px',
+          hintergrund: 'rgba(92,224,138,.14)', rand: 'rgba(92,224,138,.45)', farbe: '#F2F7F3',
+          groesse: '17px', gewicht: '500', polster: '14px 16px' };
+      }
+      return { text: z.text, ausrichtung: 'flex-start', radius: '16px 16px 16px 4px',
+        hintergrund: 'rgba(8,16,11,.55)', rand: 'rgba(255,255,255,.12)', farbe: '#F2F7F3',
+        groesse: '16px', gewicht: '400', polster: '12px 15px' };
+    });
+
+    const stark = { bg: '#5CE08A', rand: '#5CE08A', farbe: '#0B160F', gewicht: '600' };
+    const leise = { bg: 'rgba(22,38,30,.85)', rand: 'rgba(255,255,255,.22)', farbe: '#F2F7F3', gewicht: '400' };
+
+    let chips;
+    if (this.state.frage === 'fingerprobe') {
+      chips = [
+        Object.assign({ text: 'Staubtrocken', klick: function () { self.sagen('Staubtrocken.', self.antwortFinger('staubtrocken')); } }, stark),
+        Object.assign({ text: 'Trocken', klick: function () { self.sagen('Trocken.', self.antwortFinger('trocken')); } }, stark),
+        Object.assign({ text: 'Noch feucht', klick: function () { self.sagen('Noch feucht.', self.antwortFinger('feucht')); } }, leise)
+      ];
+    } else {
+      chips = [
+        Object.assign({ text: 'Wann hab ich dich zuletzt gegossen?', klick: function () { self.sagen('Wann hab ich dich zuletzt gegossen?', self.frei('giessen')); } }, leise),
+        Object.assign({ text: 'Sollte ich dich umtopfen?', klick: function () { self.sagen('Sollte ich dich umtopfen?', self.frei('umtopfen')); } }, leise),
+        Object.assign({ text: 'Wo hab ich dich her?', klick: function () { self.sagen('Wo hab ich dich eigentlich her?', self.frei('herkunft')); } }, leise)
+      ];
+    }
+
+    return {
+      thema: hell ? 't-hell' : 't-dunkel',
+      istKamera: s === 'kamera',
+      istAnalyse: s === 'analyse',
+      istSprechen: s === 'sprechen',
+      istSteckbrief: s === 'steckbrief',
+      istAkte: s === 'akte',
+
+      balken: balken,
+      verlauf: verlauf,
+      chips: chips,
+
+      werkzeuge: [
+        { text: 'Akte', farbe: '#F2F7F3', punkt: false, pfad: 'M6.5 3.5h8L19 8v12.5a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1ZM14 3.5V8h5M8.5 13h7M8.5 16.5h5',
+          klick: function () { self.setState({ schritt: 'akte' }); } },
+        { text: 'Art', farbe: '#F2F7F3', punkt: false, pfad: 'M12 21V9M12 15c-3.6 0-6-2.4-6-6 3.6 0 6 2.4 6 6ZM12 12.5c3.2 0 5.4-2.2 5.4-5.4-3.2 0-5.4 2.2-5.4 5.4Z',
+          klick: function () { self.setState({ schritt: 'steckbrief' }); } },
+        { text: 'Teilen', farbe: '#F2F7F3', punkt: true, pfad: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z',
+          klick: function () { self.setState({ schritt: 'akte' }); } }
+      ],
+
+      steckbrief: [
+        { titel: 'Licht', farbe: '#F2C14E', wert: 'Hell, ohne pralle Mittagssonne. Im Halbschatten wächst er schlaksig und die Blätter bleiben klein.',
+          pfad: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6' },
+        { titel: 'Wasser', farbe: '#5BB4E8', wert: 'Alle 7–10 Tage, obere Erdschicht antrocknen lassen. Im Winter deutlich seltener.',
+          pfad: 'M12 3.2c0 0 6 6.4 6 10.4a6 6 0 0 1-12 0c0-4 6-10.4 6-10.4Z' },
+        { titel: 'Herkunft', farbe: '#5CE08A', wert: 'Nepal, Nordost-Indien, West-Malesien. Feuchttropischer Wald — nicht Südamerika.',
+          pfad: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17M12 3.5c-2 2.4-3.2 5.3-3.2 8.5S10 18.1 12 20.5c2-2.4 3.2-5.3 3.2-8.5S14 5.9 12 3.5M3.9 9.4h16.2M3.9 14.6h16.2' },
+        { titel: 'Größe', farbe: '#A9BDB1', wert: 'Im Zimmer 2–3 m. In der Heimat bis 30 m.',
+          pfad: 'M6 20V4M18 20V4M6 12h12M6 4h12M6 20h12' },
+        { titel: 'Giftig', farbe: '#E8825A', wert: 'Milchsaft reizt Haut und Schleimhäute. Für Katze und Hund giftig.',
+          pfad: 'M10.3 3.8 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0ZM12 9.2v4.2M12 16.8v.1' },
+        { titel: 'Kurios', farbe: '#A9BDB1', wert: 'In Meghalaya leiten die Khasi seine Luftwurzeln über Flüsse und ziehen daraus lebende Brücken.',
+          pfad: 'M12 3.5v17M4 12h16M6.5 7.5l11 9M17.5 7.5l-11 9' }
+      ],
+
+      akte: [
+        { wann: 'heute', wer: 'Gustav fragt', farbe: '#5CE08A', was: 'Fingerprobe erbeten — Antwort steht aus' },
+        { wann: 'Sa 16.08.', wer: 'Mandy', farbe: '#E8825A', was: 'Gegossen — Widerspruch: Stephan meldete Freitag' },
+        { wann: 'Fr 15.08.', wer: 'Stephan', farbe: '#5BB4E8', was: 'Gegossen, ca. 300 ml' },
+        { wann: 'Do 07.08.', wer: 'Stephan', farbe: '#A9BDB1', was: 'Foto — zwei neue Blätter seit Juni' },
+        { wann: 'Mi 18.06.', wer: 'Mandy', farbe: '#5BB4E8', was: 'Gegossen · Notiz: „steht jetzt weiter vom Fenster weg"' },
+        { wann: 'Sa 12.04.', wer: 'Stephan', farbe: '#A9BDB1', was: 'Topf: 18 cm, Kunststoff, mit Abzugsloch' },
+        { wann: 'Sa 12.04.', wer: 'Stephan', farbe: '#5CE08A', was: 'Eingezogen — gekauft bei Dehner Kaditz, 14,99 €' }
+      ],
+
+      zumAnalysieren: function () {
+        self.setState({ schritt: 'analyse' });
+        setTimeout(function () { self.setState({ schritt: 'sprechen' }); }, 1800);
+      },
+      zumSprechen: function () { self.setState({ schritt: 'sprechen' }); },
+      zurKamera: function () { self.setState({ schritt: 'kamera', verlauf: null, frage: 'fingerprobe' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

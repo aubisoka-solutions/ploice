@@ -1,0 +1,178 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Figtree:wght@400;500;600;700&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #5CE08A; } a:hover { color: #8AEFAE; }
+    .p { font-family: Figtree, "Segoe UI", system-ui, sans-serif; hyphens: auto; -webkit-hyphens: auto; background: #0E1A14; color: #F2F7F3; }
+    .serif { font-family: Newsreader, Georgia, "Times New Roman", serif; }
+    .p button { font-family: inherit; cursor: pointer; border: 0; text-align: left; }
+    .p ::-webkit-scrollbar { width: 0; }
+  </style>
+</helmet>
+
+<div class="p" lang="de" style="width: 390px; height: 844px; display: flex; flex-direction: column; overflow: hidden;">
+
+  <div style="display: flex; align-items: center; gap: 12px; padding: 52px 18px 12px;">
+    <button style="width: 36px; height: 36px; border-radius: 12px; background: #16261E; border: 1px solid rgba(255,255,255,.10); display: grid; place-items: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2F7F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div>
+      <div style="font-size: 15px; font-weight: 600;">Gustav teilen</div>
+      <div style="font-size: 12px; color: #A9BDB1;">Plantographie · 2 Betreuer</div>
+    </div>
+  </div>
+
+  <div style="flex-grow: 1; overflow-y: auto; padding: 0 18px;">
+
+    <!-- QR -->
+    <div style="background: #16261E; border: 1px solid rgba(255,255,255,.10); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; align-items: center;">
+      <div style="background: #F2F7F3; border-radius: 14px; padding: 12px; line-height: 0;">
+        <svg width="168" height="168" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-label="QR-Code für Gustav">
+          <rect width="25" height="25" fill="#F2F7F3"/>
+          <sc-for list="{{module}}" as="m" hint-placeholder-count="120">
+            <rect x="{{m.x}}" y="{{m.y}}" width="1" height="1" fill="#0E1A14"/>
+          </sc-for>
+          <g fill="none" stroke="#0E1A14" stroke-width="1">
+            <rect x="0.5" y="0.5" width="6" height="6"/>
+            <rect x="18.5" y="0.5" width="6" height="6"/>
+            <rect x="0.5" y="18.5" width="6" height="6"/>
+          </g>
+          <g fill="#0E1A14">
+            <rect x="2" y="2" width="3" height="3"/>
+            <rect x="20" y="2" width="3" height="3"/>
+            <rect x="2" y="20" width="3" height="3"/>
+          </g>
+          <circle cx="12.5" cy="12.5" r="3.1" fill="#F2F7F3"/>
+          <g transform="translate(12.5 12.5) scale(0.19) translate(-12 -12)">
+            <path d="M12 21V9" stroke="#0E1A14" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M12 15c-3.6 0-6-2.4-6-6 3.6 0 6 2.4 6 6Z" fill="#2E7A4F"/>
+            <path d="M12 12.5c3.2 0 5.4-2.2 5.4-5.4-3.2 0-5.4 2.2-5.4 5.4Z" fill="#5CE08A"/>
+          </g>
+        </svg>
+      </div>
+      <div class="serif" style="font-size: 21px; font-weight: 600; margin-top: 14px;">Gustav</div>
+      <div style="font-size: 12px; color: #A9BDB1; margin-top: 3px; text-align: center; line-height: 1.5;">Wer den Code scannt, landet direkt bei Gustav — <strong style="color: #F2F7F3;">ohne die App zu installieren</strong>.</div>
+
+      <button style="width: 100%; height: 48px; border-radius: 16px; background: #5CE08A; color: #0B160F; font-size: 14.5px; font-weight: 600; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 9px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8.5V4h10v4.5M7 17h10v3H7zM4.5 8.5h15a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15v-5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg>
+        Topf-Aufkleber drucken
+      </button>
+    </div>
+
+    <!-- Was darf ein Gast -->
+    <div style="margin-top: 18px;">
+      <div style="font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #A9BDB1; margin-bottom: 10px; padding-left: 3px;">Was darf, wer den Code scannt</div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <sc-for list="{{modi}}" as="m" hint-placeholder-count="2">
+          <button style="display: flex; gap: 13px; align-items: flex-start; background: #16261E; border: {{m.rand}}; border-radius: 18px; padding: 15px; width: 100%; box-sizing: border-box;">
+            <div style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid {{m.punktRand}}; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px;">
+              <span style="width: 10px; height: 10px; border-radius: 50%; background: {{m.punktFuellung}};"></span>
+            </div>
+            <div style="min-width: 0;">
+              <div style="font-size: 14.5px; font-weight: 600;">{{m.titel}}</div>
+              <div style="font-size: 12.5px; color: #A9BDB1; margin-top: 3px; line-height: 1.5;">{{m.unter}}</div>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- Betreuer -->
+    <div style="margin-top: 18px;">
+      <div style="font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #A9BDB1; margin-bottom: 10px; padding-left: 3px;">Wer sich um Gustav kümmert</div>
+      <div style="display: flex; flex-direction: column; gap: 1px; background: rgba(255,255,255,.10); border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.10);">
+        <sc-for list="{{betreuer}}" as="b" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 13px 15px; background: #16261E;">
+            <div style="width: 34px; height: 34px; border-radius: 11px; background: {{b.farbeWeich}}; display: grid; place-items: center; flex-shrink: 0;">
+              <span style="font-size: 13px; font-weight: 700; color: {{b.farbe}};">{{b.kuerzel}}</span>
+            </div>
+            <div style="flex-grow: 1; min-width: 0;">
+              <div style="font-size: 14px; font-weight: 500;">{{b.name}}</div>
+              <div style="font-size: 11.5px; color: #A9BDB1; margin-top: 1px;">{{b.unter}}</div>
+            </div>
+            <span style="font-size: 11px; color: {{b.farbe}}; flex-shrink: 0;">{{b.rolle}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- Widerspruch -->
+    <div style="margin-top: 18px; background: rgba(232,130,90,.10); border: 1px solid rgba(232,130,90,.30); border-radius: 20px; padding: 16px;">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 11px;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E8825A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.8 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/><path d="M12 9.2v4.2"/></svg>
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: .08em; color: #E8825A;">GUSTAV HAT WAS BEMERKT</span>
+      </div>
+      <div style="font-size: 14.5px; line-height: 1.55; color: #F2F7F3;">
+        „Du sagst Freitag. Mandy sagt Samstag. Einer von euch hat mich doppelt geflutet — und ich schwöre, ich hab es gemerkt."
+      </div>
+      <div style="display: flex; gap: 8px; margin-top: 13px;">
+        <button style="flex-grow: 1; height: 40px; border-radius: 13px; background: #16261E; border: 1px solid rgba(255,255,255,.20); color: #F2F7F3; font-size: 13px; text-align: center; display: grid; place-items: center;">War ich</button>
+        <button style="flex-grow: 1; height: 40px; border-radius: 13px; background: #16261E; border: 1px solid rgba(255,255,255,.20); color: #F2F7F3; font-size: 13px; text-align: center; display: grid; place-items: center;">War Mandy</button>
+        <button style="flex-grow: 1; height: 40px; border-radius: 13px; background: #16261E; border: 1px solid rgba(255,255,255,.20); color: #F2F7F3; font-size: 13px; text-align: center; display: grid; place-items: center;">Beide</button>
+      </div>
+      <div style="font-size: 11.5px; color: #A9BDB1; margin-top: 11px; line-height: 1.5;">
+        Beide Einträge bleiben in der Akte stehen. Gustav rechnet diesen Zyklus nur nicht in seinen Rhythmus ein.
+      </div>
+    </div>
+
+    <div style="margin-top: 18px; font-size: 11.5px; color: #A9BDB1; line-height: 1.6;">
+      Gäste sehen Spitzname, Art, Steckbrief und Gießstand. <strong style="color: #F2F7F3;">Nicht</strong> deine anderen Pflanzen, nicht deine Gespräche, nicht deine E-Mail. Den Code kannst du jederzeit zurückziehen — dann sind alle Gäste sofort draußen.
+    </div>
+
+    <div style="height: 36px;"></div>
+  </div>
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Deterministisches QR-Muster (Attrappe, sieht aus wie ein echter Code)
+    const belegt = function (x, y) {
+      if (x < 8 && y < 8) return true;
+      if (x > 16 && y < 8) return true;
+      if (x < 8 && y > 16) return true;
+      if (x > 9 && x < 15 && y > 9 && y < 15) return true;
+      return false;
+    };
+    const module = [];
+    let z = 7;
+    for (let y = 0; y < 25; y++) {
+      for (let x = 0; x < 25; x++) {
+        z = (z * 1103515245 + 12345) % 2147483648;
+        if (belegt(x, y)) continue;
+        if ((z >> 16) % 100 < 46) module.push({ x: x, y: y });
+      }
+    }
+    // Taktleisten wie bei echten QR-Codes
+    for (let i = 8; i < 17; i++) {
+      if (i % 2 === 0) { module.push({ x: i, y: 6 }); module.push({ x: 6, y: i }); }
+    }
+
+    return {
+      module: module,
+      modi: [
+        { titel: 'Mitgießen', unter: 'Darf eintragen, wann gegossen, gedüngt oder umgetopft wurde. Erscheint namentlich in der Akte.',
+          rand: '2px solid #5CE08A', punktRand: '#5CE08A', punktFuellung: '#5CE08A' },
+        { titel: 'Nur zuschauen', unter: 'Sieht Gustav und seinen Steckbrief, hört ihn reden — kann aber nichts eintragen.',
+          rand: '1px solid rgba(255,255,255,.14)', punktRand: 'rgba(255,255,255,.30)', punktFuellung: 'transparent' }
+      ],
+      betreuer: [
+        { kuerzel: 'S', name: 'Stephan', unter: 'seit dem ersten Tag · 28 Einträge', rolle: 'Besitzer', farbe: '#5CE08A', farbeWeich: 'rgba(92,224,138,.16)' },
+        { kuerzel: 'M', name: 'Mandy', unter: 'dabei seit 12.06. · 11 Einträge', rolle: 'Mitgießen', farbe: '#5BB4E8', farbeWeich: 'rgba(91,180,232,.16)' },
+        { kuerzel: 'T', name: 'Tobias', unter: 'hat gestern gescannt', rolle: 'Gast', farbe: '#A9BDB1', farbeWeich: 'rgba(169,189,177,.14)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

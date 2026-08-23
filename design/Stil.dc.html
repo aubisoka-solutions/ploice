@@ -1,0 +1,170 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Figtree:wght@400;500;600;700&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #5CE08A; text-decoration: none; }
+    a:hover { color: #8AEFAE; }
+    .s {
+      font-family: Figtree, "Segoe UI", system-ui, sans-serif;
+      hyphens: auto; -webkit-hyphens: auto;
+      background: #0E1A14; color: #F2F7F3;
+    }
+    .serif { font-family: Newsreader, Georgia, "Times New Roman", serif; }
+    .ueber { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #A9BDB1; margin: 0 0 12px; }
+    .karte { background: #16261E; border: 1px solid rgba(255,255,255,.10); border-radius: 18px; padding: 18px; }
+  </style>
+</helmet>
+
+<div class="s" lang="de" style="width: 900px; min-height: 844px; padding: 34px 36px 40px; box-sizing: border-box;">
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.10); padding-bottom: 18px; margin-bottom: 26px;">
+    <div>
+      <div class="serif" style="font-size: 34px; font-weight: 600; letter-spacing: -.02em;">Ploice — Stil-Board</div>
+      <div style="font-size: 13.5px; color: #A9BDB1; margin-top: 5px;">Gestaltungsrichtung „Warmes Terrarium“ · verbindlich für alle Screens</div>
+    </div>
+    <div style="text-align: right; font-size: 11.5px; color: #A9BDB1; line-height: 1.6;">
+      Aubisoka UG (haftungsbeschränkt) und Co. KG<br>Oschatzer Str. 46, 01127 Dresden
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px;">
+
+    <div class="karte">
+      <p class="ueber">Farben · dunkel (Standard)</p>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;">
+        <sc-for list="{{dunkel}}" as="f" hint-placeholder-count="8">
+          <div>
+            <div style="height: 52px; border-radius: 11px; background: {{f.hex}}; border: 1px solid rgba(255,255,255,.14);"></div>
+            <div style="font-size: 10.5px; font-weight: 600; margin-top: 6px;">{{f.name}}</div>
+            <div style="font-size: 9.5px; color: #A9BDB1; font-variant-numeric: tabular-nums;">{{f.hex}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div class="karte" style="background: #FFFFFF; border-color: rgba(14,26,20,.12);">
+      <p class="ueber" style="color: #5B7166;">Farben · hell</p>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;">
+        <sc-for list="{{hell}}" as="f" hint-placeholder-count="8">
+          <div>
+            <div style="height: 52px; border-radius: 11px; background: {{f.hex}}; border: 1px solid rgba(14,26,20,.14);"></div>
+            <div style="font-size: 10.5px; font-weight: 600; margin-top: 6px; color: #14241C;">{{f.name}}</div>
+            <div style="font-size: 9.5px; color: #5B7166; font-variant-numeric: tabular-nums;">{{f.hex}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div class="karte">
+      <p class="ueber">Schrift</p>
+      <div class="serif" style="font-size: 36px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em;">Gummibaum</div>
+      <div class="serif" style="font-size: 17px; font-style: italic; color: #A9BDB1; margin-top: 2px;">Ficus elastica</div>
+      <div style="font-size: 11px; color: #A9BDB1; margin-top: 8px;">Newsreader · Pflanzennamen. Botanische Namen <em>kursiv</em> — so schreibt es die Botanik seit jeher.</div>
+      <div style="height: 1px; background: rgba(255,255,255,.10); margin: 16px 0;"></div>
+      <div style="font-size: 20px; font-weight: 600;">Wie oft muss ich dich gießen?</div>
+      <div style="font-size: 14.5px; line-height: 1.55; margin-top: 7px;">Figtree für alles Bedienbare. Lange deutsche Komposita wie Luft&shy;feuchtig&shy;keit und Wasser&shy;bedarf brechen mit weichem Trennstrich, nie über den Kartenrand.</div>
+      <div style="font-size: 11px; color: #A9BDB1; margin-top: 8px;">Figtree 400/500/600/700 · Ersatz: Segoe UI, system-ui</div>
+    </div>
+
+    <div class="karte">
+      <p class="ueber">Bausteine</p>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <button style="height: 46px; padding: 0 22px; border: 0; border-radius: 15px; background: #5CE08A; color: #0B160F; font-family: inherit; font-size: 14.5px; font-weight: 600;">Mit mir reden</button>
+          <button style="height: 46px; padding: 0 20px; border-radius: 15px; background: #16261E; border: 1px solid rgba(255,255,255,.18); color: #F2F7F3; font-family: inherit; font-size: 14.5px;">Später</button>
+          <button style="height: 46px; width: 46px; border-radius: 15px; background: #16261E; border: 1px solid rgba(255,255,255,.18); color: #F2F7F3; font-family: inherit; font-size: 18px;">＋</button>
+        </div>
+        <div style="display: flex; gap: 7px; flex-wrap: wrap;">
+          <span style="padding: 8px 13px; border-radius: 999px; background: #16261E; border: 1px solid rgba(255,255,255,.18); font-size: 12.5px;">Wo stehst du am liebsten?</span>
+          <span style="padding: 5px 11px; border-radius: 999px; background: rgba(92,224,138,.14); border: 1px solid rgba(255,255,255,.10); font-size: 10.5px; font-weight: 600; letter-spacing: .07em; color: #5CE08A;">KI-STIMME</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;">
+          <div style="background: #1E332A; border: 1px solid rgba(255,255,255,.10); border-radius: 16px; padding: 11px 12px;">
+            <div style="font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #A9BDB1; margin-bottom: 4px;">Wasser</div>
+            <div style="font-size: 13.5px; font-weight: 500;">Alle 7–10 Tage</div>
+          </div>
+          <div style="background: #1E332A; border: 1px solid rgba(255,255,255,.10); border-radius: 16px; padding: 11px 12px;">
+            <div style="font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #A9BDB1; margin-bottom: 4px;">Licht</div>
+            <div style="font-size: 13.5px; font-weight: 500;">Hell, ohne Mittags&shy;sonne</div>
+          </div>
+        </div>
+        <div style="font-size: 11px; color: #A9BDB1;">Radien 11 / 15 / 18 / 24 px · Tippfläche nie unter 44 px · Abstände 7 / 9 / 12 / 18 px</div>
+      </div>
+    </div>
+
+    <div class="karte">
+      <p class="ueber">Symbole — Heroicons, Strichstärke 1.7, Raster 24</p>
+      <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px;">
+        <sc-for list="{{ikonen}}" as="i" hint-placeholder-count="8">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2F7F3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{i.pfad}}"/></svg>
+            <span style="font-size: 9.5px; color: #A9BDB1; text-align: center;">{{i.name}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size: 11px; color: #A9BDB1; margin-top: 14px; line-height: 1.5;">Hier als maßstabsgetreue Platzhalter gezeichnet. In der App kommt das echte Heroicons-Paket zum Einsatz — <strong style="color: #F2F7F3;">nie Emoji als Symbol</strong>.</div>
+    </div>
+
+    <div class="karte" style="border-color: rgba(232,130,90,.35); background: rgba(232,130,90,.08);">
+      <p class="ueber" style="color: #E8825A;">Pflicht — nicht verhandelbar</p>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.5;">
+        <div><strong>Text immer parallel zur Stimme.</strong> Alles muss ohne Ton bedienbar sein — barrierefrei, und man kann die App im Bus benutzen.</div>
+        <div><strong>KI-Kennzeichnung dauerhaft sichtbar.</strong> Abzeichen im Kopf jedes Gesprächs, Hinweiszeile einmal je Sitzung. Art. 50 VO (EU) 2024/1689.</div>
+        <div><strong>Melden-Knopf an jeder KI-Antwort.</strong> Google Play verlangt das für generative KI.</div>
+        <div><strong>Kontrast mindestens 4,5:1</strong> für Fließtext, 3:1 für große Schrift — in beiden Modi geprüft.</div>
+        <div><strong>Deutsche Silbentrennung von Anfang an</strong> (lang="de", weiche Trennstriche, min-width:0 in Flex-Kindern).</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"$preview": {"width": 900, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      dunkel: [
+        { name: 'Grund', hex: '#0E1A14' },
+        { name: 'Fläche', hex: '#16261E' },
+        { name: 'Fläche 2', hex: '#1E332A' },
+        { name: 'Text', hex: '#F2F7F3' },
+        { name: 'Gedämpft', hex: '#A9BDB1' },
+        { name: 'Chlorophyll', hex: '#5CE08A' },
+        { name: 'Terrakotta', hex: '#E8825A' },
+        { name: 'Auf Akzent', hex: '#0B160F' }
+      ],
+      hell: [
+        { name: 'Grund', hex: '#F3F7F1' },
+        { name: 'Fläche', hex: '#FFFFFF' },
+        { name: 'Fläche 2', hex: '#E7EFE5' },
+        { name: 'Text', hex: '#14241C' },
+        { name: 'Gedämpft', hex: '#5B7166' },
+        { name: 'Chlorophyll', hex: '#1F8A4C' },
+        { name: 'Terrakotta', hex: '#B44E24' },
+        { name: 'Auf Akzent', hex: '#FFFFFF' }
+      ],
+      ikonen: [
+        { name: 'Kamera', pfad: 'M4 8.5h2.8l1.5-2.2h7.4l1.5 2.2H20a1.5 1.5 0 0 1 1.5 1.5v7.5A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5V10A1.5 1.5 0 0 1 4 8.5ZM12 17a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Z' },
+        { name: 'Mikrofon', pfad: 'M12 4a4 4 0 0 1 4 4v3.5a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4ZM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5' },
+        { name: 'Wasser', pfad: 'M12 3.2c0 0 6 6.4 6 10.4a6 6 0 0 1-12 0c0-4 6-10.4 6-10.4Z' },
+        { name: 'Sonne', pfad: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6' },
+        { name: 'Herkunft', pfad: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17M12 3.5c-2 2.4-3.2 5.3-3.2 8.5S10 18.1 12 20.5c2-2.4 3.2-5.3 3.2-8.5S14 5.9 12 3.5M3.9 9.4h16.2M3.9 14.6h16.2' },
+        { name: 'Warnung', pfad: 'M10.3 3.8 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0ZM12 9.2v4.2M12 16.8v.1' },
+        { name: 'Glocke', pfad: 'M17.5 16.5V11a5.5 5.5 0 0 0-11 0v5.5L5 18.5h14l-1.5-2ZM10 18.5a2 2 0 0 0 4 0' },
+        { name: 'Melden', pfad: 'M6 4.5v15M6 5.5h11l-2.5 3.4L17 12.5H6' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

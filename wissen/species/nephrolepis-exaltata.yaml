@@ -1,0 +1,129 @@
+id: nephrolepis-exaltata
+botanischer_name: Nephrolepis exaltata
+autor: (L.) Schott
+familie: Nephrolepidaceae
+namen_de: [Schwertfarn, Zimmerfarn]
+namen_en: [Boston Fern, Sword Fern]
+synonyme: [Polypodium exaltatum, Nephrolepis bostoniensis]
+
+herkunft_region:
+  wert: "feuchte Tropen und Subtropen Amerikas"
+  quelle: 0
+  fakt_id: F1
+herkunft_laender:
+  wert: [Florida, Mexiko, Mittelamerika, Westindische Inseln, nördliches Südamerika]
+  quelle: 0
+  fakt_id: F2
+lebensraum:
+  wert: "schattiger, dauerfeuchter Waldboden und Sumpfränder; wächst oft im Halbdunkel unter dichtem Blätterdach"
+  quelle: 0
+  fakt_id: F3
+groesse_wild:
+  wert: "Wedel bis 1,5 Meter lang"
+  quelle: 1
+  fakt_id: F4
+groesse_zimmer:
+  wert: "50 bis 90 Zentimeter breit und hoch"
+  quelle: 1
+  fakt_id: F5
+wuchsform: horstig
+
+licht:
+  stufe: halbschatten
+  text:
+    wert: "heller Platz ohne einen einzigen Sonnenstrahl direkt aufs Blatt - ein Nordfenster oder zwei Meter neben dem Südfenster. Direkte Sonne verbrennt die Wedel innerhalb von Tagen"
+    quelle: 1
+    fakt_id: F6
+wasser:
+  stufe: konstant_feucht
+  intervall_tage:
+    wert: [2, 4]
+    quelle: 1
+    fakt_id: F7
+  text:
+    wert: "die Erde darf nie ganz austrocknen, aber auch nicht im Wasser stehen. Im Sommer heisst das oft alle zwei bis drei Tage. Einmal komplett vergessen und der halbe Farn ist braun"
+    quelle: 1
+    fakt_id: F8
+luftfeuchte:
+  wert: "50 bis 70 Prozent - der eigentliche Knackpunkt. Badezimmer mit Fenster ist der beste Platz der Wohnung; über der Heizung der schlechteste"
+  quelle: 1
+  fakt_id: F9
+temperatur:
+  wert: "16 bis 24 Grad; verträgt keine Zugluft und keine trockene Heizungsluft"
+  quelle: 1
+  fakt_id: F10
+substrat:
+  wert: "humose, lockere Erde mit Torfersatz, die Feuchtigkeit hält"
+  quelle: 1
+  fakt_id: F11
+duenger:
+  wert: "Mai bis September alle zwei bis vier Wochen stark verdünnter Flüssigdünger - Farne sind empfindlich gegen Salz"
+  quelle: 1
+  fakt_id: F12
+umtopfen:
+  wert: "jährlich im Frühjahr, dabei gern teilen"
+  quelle: 1
+  fakt_id: F13
+vermehrung:
+  wert: "Teilung des Wurzelballens oder über die Ausläufer, die er seitlich aus dem Topf schiebt"
+  quelle: 1
+  fakt_id: F14
+
+typische_probleme:
+  - symptom: "Wedelspitzen werden braun und bröseln"
+    ursache: "zu trockene Luft - fast immer die Heizung"
+    quelle: 1
+    fakt_id: F15
+  - symptom: "ganze Wedel werden blass und fallen zusammen"
+    ursache: "Ballen war komplett ausgetrocknet"
+    quelle: 1
+    fakt_id: F16
+  - symptom: "braune Punktreihen an der Blattunterseite"
+    ursache: "kein Schädling, sondern die Sporenlager - so vermehren sich Farne"
+    quelle: 1
+    fakt_id: F17
+
+giftig:
+  mensch: nein
+  katze: nein
+  hund: nein
+  hinweis:
+    wert: "gilt bei der ASPCA als ungiftig für Katzen und Hunde - eine der wenigen Zimmerpflanzen, bei denen man entspannt sein kann"
+    quelle: 2
+    fakt_id: F18
+
+fun_facts:
+  - wert: "Farne gab es schon rund 200 Millionen Jahre vor der ersten Blüte - sie haben nie Blumen erfunden und sind trotzdem noch da"
+    quelle: 3
+    fakt_id: F19
+  - wert: "er vermehrt sich über Sporen, nicht über Samen; aus einer Spore wächst zuerst ein winziges herzförmiges Zwischenwesen, bevor daraus ein Farn wird"
+    quelle: 3
+    fakt_id: F20
+  - wert: "die Sorte Bostoniensis entstand 1894 als zufällige Abweichung in einer Lieferung nach Boston - daher der englische Name"
+    quelle: 1
+    fakt_id: F21
+
+persona_archetyp: diva
+stimm_profil: diva-01
+
+quellen:
+  - titel: "Plants of the World Online - Nephrolepis exaltata (L.) Schott"
+    url: "https://powo.science.kew.org/results?q=Nephrolepis%20exaltata"
+    lizenz: "Kew, nur als Beleg verlinkt"
+    abgerufen_am: 2026-08-22
+  - titel: "Missouri Botanical Garden Plant Finder - Nephrolepis exaltata"
+    url: "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=c630"
+    lizenz: "MOBOT, nur als Beleg verlinkt - URL noch gegenzupruefen"
+    abgerufen_am: 2026-08-22
+  - titel: "ASPCA - Toxic and Non-Toxic Plant List (Cats/Dogs)"
+    url: "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list"
+    lizenz: "ASPCA, nur als Beleg verlinkt"
+    abgerufen_am: 2026-08-22
+  - titel: "Farne - Entwicklungsgeschichte und Generationswechsel"
+    url: "https://de.wikipedia.org/wiki/Farne"
+    lizenz: "CC BY-SA - nur gelesen, Text selbst formuliert"
+    abgerufen_am: 2026-08-22
+
+status: entwurf
+geprueft_von: null
+geprueft_am: null
