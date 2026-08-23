@@ -116,6 +116,13 @@ das steht hier, damit sich niemand wundert.
 
 ## Selbst bauen
 
+> **Dieses Repo ist für Entwickler, nicht für Nutzer.**
+> Wer die App einfach *benutzen* will, wartet auf den Play Store. Dort gibt es sie
+> fertig eingerichtet: installieren, Kamera erlauben, Pflanze fotografieren. Hier
+> unten dagegen wartet eine halbe Stunde Werkzeugketten-Einrichtung, drei
+> Anbieterkonten mit Kreditkarte — und am Ende eine App, die noch nichts kann.
+> Das ist kein Versehen, das ist der Unterschied zwischen Quelltext und Produkt.
+
 Du brauchst Flutter (stabil), ein JDK 17 und das Android SDK. Dazu drei
 API-Schlüssel — jeder Anbieter hat Selbstbedienungs-Anmeldung, aber alle drei wollen
 irgendwann eine Karte sehen:
